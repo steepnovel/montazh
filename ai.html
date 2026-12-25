@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Роман Герасимов — видео в нейросетях</title>
+<meta name="description" content="Монтаж Reels, TikTok и Shorts через ИИ для экспертов, школ, блогеров и Telegram-каналов. От 800 ₽ за ролик, первый бесплатно.">
+<meta name="theme-color" content="#EEF2F7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231D4F8A'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23FF7A4D'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Монтаж видео через ИИ, Роман Герасимов">
+<meta property="og:description" content="Быстро, дёшево и качественно. От 800 ₽ за ролик, первый бесплатно.">
+<meta property="og:image" content="https://steepnovel.github.io/montazh/p/og.jpg"><meta property="og:url" content="https://steepnovel.github.io/montazh/">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url(f/JetBrainsMono-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 500 600;
+  font-display: swap;
+  src: url(f/JetBrainsMono-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url(f/Manrope-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url(f/Manrope-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root{
+  --bg:#EEF2F7; --ink:#111A24; --muted:#4A5767; --line:rgba(17,26,36,.08);
+  --accent:#1D4F8A; --coral:#FF7A4D; --coral-d:#C2431A; --ok:#2BC48A;
+  --font:'Manrope',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --r:28px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,figure,ol{margin:0;padding:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.page{position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;pointer-events:none}
+.wrap{position:relative;max-width:1320px;margin:0 auto;padding:24px 56px 56px;display:flex;flex-direction:column;gap:88px}
+.g{position:relative;background:linear-gradient(155deg,rgba(255,255,255,.88),rgba(255,255,255,.5));
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 18px 40px -24px rgba(29,79,138,.35);border-radius:var(--r)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;font-weight:700;text-decoration:none;white-space:nowrap;
+  padding:15px 26px;transition:transform .2s ease;cursor:pointer;border:0;background:var(--coral);color:#1a0d07;box-shadow:0 12px 28px -12px rgba(255,122,77,.8)}
+.btn:hover{transform:translateY(-2px)}
+.nick{font-weight:700;color:var(--accent)}
+h1{font-size:clamp(42px,5.6vw,76px);line-height:1.02;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
+h1 em{font-style:normal;color:var(--accent)}
+h2{font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.028em;font-weight:800;text-wrap:balance}
+/* шапка */
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 10px 10px 24px}
+.brand{font-weight:800;text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;gap:28px;font-weight:600;color:var(--muted)}
+.nav a{text-decoration:none}.nav a:hover{color:var(--ink)}
+.top .btn{padding:11px 20px;font-size:15px}
+/* первый экран */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:'text side' 'me side';grid-template-rows:auto 1fr;gap:28px 48px;margin-top:-44px}
+.hero-text{grid-area:text;display:flex;flex-direction:column;gap:22px;padding-top:14px}
+.free{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.free i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(43,196,138,.2);flex:none}
+.lead{font-size:20px;color:var(--muted);max-width:600px}
+.pts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
+.pts li{padding:0 26px}.pts li:first-child{padding-left:0}.pts li+li{border-left:2px solid rgba(29,79,138,.16)}
+.pts b{display:block;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.pts span{display:block;color:var(--muted);font-size:15px;line-height:1.35;margin-top:3px;max-width:150px}
+.row{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+.price{line-height:1.3;color:var(--muted);font-size:15px;text-wrap:balance}
+.price b{display:block;font-size:19px;color:var(--ink);letter-spacing:-.01em}
+.hero-side{grid-area:side;align-self:start;display:flex;justify-content:flex-end;position:relative}
+.plate{width:min(370px,100%);padding:10px;border-radius:32px}
+.plate video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:23px;background:#0d1520;display:block}
+.fl{position:absolute;pointer-events:none;z-index:2;filter:drop-shadow(0 18px 24px rgba(29,79,138,.18));animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(var(--rot,3deg))}}
+/* лента декабря */
+.dec{display:flex;flex-direction:column;gap:24px}
+.dec-h{display:flex;align-items:baseline;gap:18px;flex-wrap:wrap}
+.dec-h p{color:var(--muted);max-width:520px}
+.reel{margin-inline:calc(50% - 50vw);overflow:hidden}
+.reel div{display:flex;width:max-content;animation:reel 90s linear infinite}
+.reel img{height:250px;width:auto;display:block;flex:none}
+.reel:hover div{animation-play-state:paused}
+@keyframes reel{to{transform:translateX(-50%)}}
+/* работы */
+.me{grid-area:me;align-self:end;justify-self:start;padding:16px 22px 0;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:14px 20px}
+.me h2{font-size:15.5px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+.me h2 b{font-size:27px;letter-spacing:-.035em;color:var(--accent);font-weight:800;margin-right:6px}
+.me div+div{padding-left:20px;border-left:2px solid rgba(29,79,138,.16)}
+.me ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px}
+.me li{display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline;font-size:13px;line-height:1.4}
+.me li b{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.me li span{color:var(--muted)}
+.me p{grid-column:1/-1;margin:0 -22px;padding:10px 22px 12px;background:rgba(29,79,138,.075);font-size:15px;line-height:1.4;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
+.works{display:flex;flex-direction:column;gap:20px;scroll-margin-top:16px}
+.works>h2{margin-bottom:8px}
+.cat{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;padding:32px;scroll-margin-top:16px}
+.cat-h{display:flex;flex-direction:column;align-items:flex-start;align-self:start;gap:14px;position:sticky;top:32px}
+.icw{position:relative;display:block;width:96px;height:76px;margin-bottom:2px}
+.icw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:left center;filter:drop-shadow(0 8px 14px rgba(29,79,138,.18))}
+.icw .anim{opacity:0}
+.cat:hover .icw .anim{opacity:1}.cat:hover .icw:has(.anim) .ico:first-child{opacity:0}
+.cat h3{font-size:27px;line-height:1.14;letter-spacing:-.02em;font-weight:800;text-wrap:balance}
+.cat .pr{font-weight:800;font-size:19px;color:var(--coral-d);letter-spacing:-.01em}
+.cat .about{color:var(--muted);font-size:15.5px}
+.cases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 16px;align-content:start}
+.cases.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cases.n2{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px}
+.case{display:flex;flex-direction:column;min-width:0}
+.vbox{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0d1520;cursor:pointer;aspect-ratio:9/16}
+.vbox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
+.vbox:hover img,.vbox:hover video{transform:scale(1.03)}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease,transform .5s ease;pointer-events:none}
+.vbox video.on{opacity:1}
+.play{position:absolute;left:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.play:after{content:"";position:absolute;left:16px;top:12px;border:9px solid transparent;border-left:14px solid var(--ink);border-right:0}
+.dur{position:absolute;right:10px;bottom:18px;font-family:var(--mono);font-size:12px;line-height:1;background:rgba(8,14,22,.66);color:#fff;padding:6px 8px;border-radius:8px}
+.case small{color:var(--accent);font-weight:700;font-size:13px;line-height:1.3;margin-top:12px}
+.case b{font-size:16.5px;line-height:1.25;letter-spacing:-.01em;margin-top:3px}
+.case p{color:var(--muted);font-size:14px;line-height:1.42;margin-top:6px}
+.vbox.wide{aspect-ratio:16/9}
+/* переход к ИИ-работам и сама страница ai.html */
+.btn.sec{background:var(--accent);color:#fff;box-shadow:0 12px 28px -12px rgba(29,79,138,.7)}
+.ai{display:grid;grid-template-columns:1fr 1.15fr;gap:32px 48px;padding:36px;align-items:center;text-decoration:none}
+.ai h2{font-size:clamp(26px,2.7vw,38px)}
+.ai-l{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.ai-l p{color:var(--muted);max-width:440px}
+.ai-r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.ai-r img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:16px;display:block}
+.hero.solo{grid-template-columns:1fr;grid-template-areas:'text';margin-top:-24px}
+.hero.solo .lead{max-width:640px}
+.feat{display:grid;grid-template-columns:1.55fr 1fr;gap:28px 40px;padding:32px;align-items:center}
+.feat small{display:block;color:var(--accent);font-weight:700;font-size:15px}
+.feat h2{font-size:clamp(26px,2.7vw,38px);margin-top:8px}
+.feat p{color:var(--muted);margin-top:14px}
+.cases.w2{grid-template-columns:repeat(2,minmax(0,1fr))}
+/* как работаю */
+.how{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;scroll-margin-top:32px}
+.how-l{display:flex;flex-direction:column;gap:18px}
+.how-l p{color:var(--muted);max-width:400px}
+.steps{list-style:none;display:flex;flex-direction:column}
+.steps li{display:grid;grid-template-columns:52px 1fr;padding:24px 0;border-top:1px solid rgba(17,26,36,.14)}
+.steps li:first-child{border-top:0;padding-top:4px}
+.steps .k{font-weight:800;font-size:24px;color:var(--accent);line-height:1.2}
+.steps b{display:block;font-size:21px;letter-spacing:-.012em;line-height:1.25}
+.steps p{color:var(--muted);margin-top:6px}
+/* призыв */
+.cta{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:44px 48px}
+.cta p{color:var(--muted);margin-top:12px;max-width:600px}
+.foot{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-top:-48px}
+/* просмотр ролика */
+dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:none;margin:auto}
+dialog::backdrop{background:rgba(9,15,24,.88)}
+.dlg{display:flex;flex-direction:column;gap:12px;width:min(92vw,calc(84vh*var(--vr,.5625)))}
+.dlg video{width:100%;max-height:84vh;border-radius:20px;background:#000;display:block}
+.dlg div{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700}
+.dlg button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+/* подсказка про Telegram */
+.tip{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;width:min(460px,calc(100vw - 32px));background:var(--ink);color:#fff;border-radius:20px;
+  padding:16px 52px 16px 20px;font-size:15px;line-height:1.45;box-shadow:0 24px 60px -20px rgba(0,0,0,.6)}
+.tip[hidden]{display:none}
+.tip a{font-weight:700;color:#FFB59A}
+.tip button{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.fl,.reel div{animation:none}html{scroll-behavior:auto}}
+@media (max-width:1180px){
+  .fl{display:none}
+  .me{grid-template-columns:1fr}
+  .me div+div{padding:16px 0 0;border-left:0;border-top:2px solid rgba(29,79,138,.16)}
+}
+@media (max-width:1100px){
+  .cat{grid-template-columns:1fr;gap:24px}
+  .cat .about{max-width:620px}
+  .cat-h{position:static}
+}
+@media (max-width:900px){
+  .wrap{padding:14px 16px 32px;gap:64px}
+  .nav,.fl{display:none}
+  .hero{grid-template-columns:1fr;grid-template-areas:'text' 'side' 'me';grid-template-rows:none;gap:32px;margin-top:-36px}
+  .hero-text{padding-top:0}
+  .hero-side{justify-content:center}
+  .plate{width:min(330px,100%)}
+  .how{grid-template-columns:1fr;gap:28px}
+  .ai,.feat{grid-template-columns:1fr}
+  .cta{flex-direction:column;align-items:flex-start}
+  .foot{margin-top:-36px}
+}
+@media (max-width:640px){
+  .top{padding:8px 8px 8px 18px}
+  .long{display:none}
+  .lead{font-size:18px}
+  .pts{grid-template-columns:auto 1fr;gap:8px 14px;align-items:baseline}
+  .pts li{display:contents}
+  .pts b{font-size:19px}.pts span{margin:0;max-width:none}
+  .reel img{height:200px}
+  .dec-h{gap:8px}
+  .me{padding:20px 20px 0;justify-self:stretch}
+  .me p{margin:0 -20px;padding:14px 20px 16px}
+  .ai{padding:26px 20px}
+  .ai-r{gap:8px}
+  .ai-r img{border-radius:12px}
+  .feat{padding:16px 16px 26px}
+  .cases.w2{grid-template-columns:1fr}
+  .cat{padding:22px 16px 26px;border-radius:26px}
+  .cases,.cases.n3,.cases.n2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+  .cases.n3 .case:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;grid-template-rows:auto auto 1fr}
+  .cases.n3 .case:last-child .vbox{grid-row:1/4}
+  .cases.n3 .case:last-child small{margin-top:4px}
+  .steps li{grid-template-columns:36px 1fr}
+  .cta{padding:30px 22px}
+}
+</style>
+</head>
+<body>
+<div class="page" id="top">
+  <div class="blob" aria-hidden="true" style="top:-200px;right:-140px;width:820px;height:820px;background:radial-gradient(closest-side,#BBD5F2,rgba(187,213,242,0))"></div>
+  <div class="blob" aria-hidden="true" style="top:1300px;left:-240px;width:860px;height:860px;background:radial-gradient(closest-side,#DCD5F5,rgba(220,213,245,0))"></div>
+  <div class="wrap">
+    <header class="g top">
+      <a class="brand" href="index.html">Роман Герасимов</a>
+      <nav class="nav" aria-label="Разделы"><a href="index.html">Монтаж</a><a href="#works">ИИ-работы</a></nav>
+      <a class="btn tg" href="https://t.me/steepnovel" target="_blank" rel="noopener"><span class="long">Написать в&nbsp;</span>Telegram</a>
+    </header>
+
+    <section class="hero solo" aria-labelledby="h1">
+      <div class="hero-text">
+        <h1 id="h1">Видео с нуля <em>в&nbsp;нейросетях</em></h1>
+        <p class="lead">Придумываю сцену, создаю героев, генерирую кадры и собираю готовый ролик. Съёмка не нужна.</p>
+      </div>
+    </section>
+
+    <section class="works" id="works" aria-label="ИИ-работы">
+      <section class="g feat" id="karusel"><button class="vbox wide" data-v="ai-kar" data-t="Мультфильм для телеканала «Карусель»" data-l data-r="1.7778" aria-label="Смотреть: Мультфильм для телеканала «Карусель»"><img src="p/ai-kar.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:47</span></button><div><small>Телеканал «Карусель»</small><h2>Мультфильм о&nbsp;правилах дороги</h2><p>Анимационная часть детской программы. Герои сделаны по ведущим из студии, поэтому из студии они попадают прямо в мультфильм.</p></div></section>
+<section class="g cat" id="ai-client"><div class="cat-h"><h3>Реклама и мультсериал</h3><p class="about">Ролики для заказчиков. Герой остаётся собой из сцены в сцену, у каждой истории есть начало и финал.</p></div><div class="cases n3"><article class="case"><button class="vbox" data-v="ai-arq8" data-t="Arq8, «For all of us»" data-l data-r="0.563" aria-label="Смотреть: Arq8, «For all of us»"><img src="p/ai-arq8.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:35</span></button><small>Реклама для бренда из США</small><b>Arq8, «For all of us»</b><p>Двери лифта открываются, и каждый раз внутри другой спортсмен. В финале лифт забит банками.</p></article><article class="case"><button class="vbox" data-v="ai-dental" data-t="Стоматология улыбок" data-l data-r="0.563" aria-label="Смотреть: Стоматология улыбок"><img src="p/ai-dental.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:48</span></button><small>Клиника, серия 1</small><b>Стоматология улыбок</b><p>Больной зуб идёт к врачу, а потом на собеседование. Говорит по-русски, губы попадают в слова.</p></article><article class="case"><button class="vbox" data-v="ai-dental-lab" data-t="Лаборатория улыбок" data-l data-r="0.563" aria-label="Смотреть: Лаборатория улыбок"><img src="p/ai-dental-lab.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:54</span></button><small>Клиника, серия 2</small><b>Лаборатория улыбок</b><p>Семейная драма двух зубов со ссорой и больничной палатой.</p></article></div></section>
+<section class="g cat" id="ai-realty"><div class="cat-h"><h3>Недвижимость до стройки</h3><p class="about">Показываю готовый объект, пока на участке ещё котлован.</p></div><div class="cases w2"><article class="case"><button class="vbox wide" data-v="ai-realty-phuket" data-t="Курорт на Пхукете" data-l data-r="1.7763" aria-label="Смотреть: Курорт на Пхукете"><img src="p/ai-realty-phuket.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:10</span></button><small>Подлёт с воздуха</small><b>Курорт на Пхукете</b><p>С здания слетает ткань, камера залетает в номер.</p></article><article class="case"><button class="vbox wide" data-v="ai-realty-bali" data-t="Вилла на Бали" data-l data-r="1.7763" aria-label="Смотреть: Вилла на Бали"><img src="p/ai-realty-bali.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:10</span></button><small>От котлована до гостиной</small><b>Вилла на Бали</b><p>Дом строится на глазах, и камера проходит внутрь.</p></article></div></section>
+<section class="g cat" id="ai-lukas"><div class="cat-h"><h3>Один герой, много роликов</h3><p class="about">Чихуахуа Лукас вёл свой аккаунт. Шестнадцать роликов, и везде это одна и та же собака.</p></div><div class="cases n3"><article class="case"><button class="vbox" data-v="ai-lukas-snowboard" data-t="Сноуборд" data-l data-r="0.563" aria-label="Смотреть: Сноуборд"><img src="p/ai-lukas-snowboard.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:11</span></button><small>Серия про Лукаса</small><b>Сноуборд</b><p>Спуск с горы и камера, которая едет следом.</p></article><article class="case"><button class="vbox" data-v="ai-lk-dj" data-t="За пультом" data-l data-r="0.563" aria-label="Смотреть: За пультом"><img src="p/ai-lk-dj.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:05</span></button><small>Серия про Лукаса</small><b>За пультом</b><p>Пять секунд за диджейским пультом.</p></article><article class="case"><button class="vbox" data-v="ai-lukas-gym" data-t="Жим лёжа" data-l data-r="0.5574" aria-label="Смотреть: Жим лёжа"><img src="p/ai-lukas-gym.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:05</span></button><small>Серия про Лукаса</small><b>Жим лёжа</b><p>Тот же герой в спортзале.</p></article></div></section>
+<section class="g cat" id="ai-own"><div class="cat-h"><h3>Свои идеи</h3><p class="about">Делал без заказчика, чтобы проверить приём.</p></div><div class="cases n3"><article class="case"><button class="vbox" data-v="ai-eiffel" data-t="Падение Эйфелевой башни" data-l data-r="0.563" aria-label="Смотреть: Падение Эйфелевой башни"><img src="p/ai-eiffel.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:14</span></button><small>Спецэффекты</small><b>Падение Эйфелевой башни</b><p>Разрушение посреди парижской улицы.</p></article><article class="case"><button class="vbox" data-v="ai-train" data-t="Париж, Амстердам" data-l data-r="0.563" aria-label="Смотреть: Париж, Амстердам"><img src="p/ai-train.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:15</span></button><small>Реальная съёмка и графика</small><b>Париж, Амстердам</b><p>Окно поезда превращается в экран видеоигры.</p></article><article class="case"><button class="vbox" data-v="ai-soviet" data-t="Найденная плёнка" data-l data-r="1.3333" aria-label="Смотреть: Найденная плёнка"><img src="p/ai-soviet.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:21</span></button><small>Стилизация</small><b>Найденная плёнка</b><p>Странная хроника девяностых, снятая будто на домашнюю камеру.</p></article></div></section>
+    </section>
+
+    <section class="g cta" id="contact" aria-labelledby="h-cta">
+      <div><h2 id="h-cta">Расскажите идею</h2><p>Подойдёт пара предложений или ролик, который вам нравится. В Telegram я <span class="nick">@steepnovel</span>, отвечаю в течение дня.</p></div>
+      <a class="btn tg" href="https://t.me/steepnovel" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+    </section>
+
+    <footer class="foot"><span>Роман Герасимов, <a href="index.html">монтаж коротких роликов</a></span><span>Telegram @steepnovel</span></footer>
+  </div>
+</div>
+<script>if(location.hash==='#v')document.querySelectorAll('a[href="index.html"]').forEach(function(a){a.href='video.html';});/* пришли с video.html (А/Б-тест) — туда же и возвращаем */</script>
+
+<dialog id="dlg" aria-label="Просмотр ролика"><div class="dlg"><div><span id="dlg-t"></span><button type="button" id="dlg-x" aria-label="Закрыть">×</button></div><video id="dlg-v" controls playsinline></video></div></dialog>
+<div class="tip" id="tip" role="status" hidden><span id="tip-t"></span><button type="button" id="tip-x" aria-label="Закрыть подсказку">×</button></div>
+
+<script>
+(function(){
+  'use strict';
+  var d=document.getElementById('dlg'), vid=document.getElementById('dlg-v'), ttl=document.getElementById('dlg-t');
+  function shut(){vid.pause(); vid.removeAttribute('src'); vid.load(); document.documentElement.style.overflow='';}
+  document.querySelectorAll('[data-v]').forEach(function(b){
+    b.addEventListener('click',function(){
+      ttl.textContent=b.dataset.t||''; d.firstElementChild.style.setProperty('--vr',b.dataset.r||'.5625'); vid.poster='p/'+(b.dataset.p||b.dataset.v)+'.jpg'; vid.src='v/'+b.dataset.v+'.mp4';
+      d.showModal(); document.documentElement.style.overflow='hidden';
+      var p=vid.play(); if(p) p.catch(function(){/* браузер запретил автозапуск: у ролика есть кнопка */});
+    });
+  });
+  d.addEventListener('close',shut);
+  d.addEventListener('click',function(e){if(e.target===d) d.close();});
+  document.getElementById('dlg-x').addEventListener('click',function(){d.close();});
+
+  // Живые обложки. С мышью играет карточка под курсором, на телефоне (курсора нет) — ряд, который ближе всех к центру экрана.
+  // Петля грузится, когда карточка показалась на экране. Энергосбережение, экономия трафика, «меньше движения» — остаётся обычная обложка.
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('[data-l]')), net=navigator.connection||{}, hot=null, off=false, wait=0;
+    var mouse=matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if(!cards.length||net.saveData||/2g/.test(net.effectiveType||'')||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function make(b){
+      var v=document.createElement('video'); b._l=v; v.muted=true; v.loop=true; v.playsInline=true; v.preload='auto';
+      v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true'); v.tabIndex=-1; v.disablePictureInPicture=true;
+      v.addEventListener('playing',function(){if(b._on) v.classList.add('on');});
+      v.src='l/'+(b.dataset.p||b.dataset.v)+'.mp4'; b.insertBefore(v,b.querySelector('.play'));
+    }
+    function play(b){
+      if(b._on||off) return;
+      if(!b._l) make(b);
+      b._on=true; clearTimeout(b._r);
+      var p=b._l.play(); if(p) p.catch(function(e){if(e.name==='NotAllowedError'){off=true; cards.forEach(stop);}});   // iPhone в энергосбережении: больше не пробуем
+    }
+    function stop(b){
+      if(!b._on) return;
+      b._on=false; b._l.pause(); b._l.classList.remove('on');
+      b._r=setTimeout(function(){if(!b._on&&b._l.readyState) b._l.currentTime=0;},320);   // в следующий раз анимация начнётся сначала
+    }
+    function pick(){
+      wait=0;
+      var h=innerHeight, best=1e9, top=null, quiet=off||d.open||document.hidden, pos=cards.map(function(b){return b.getBoundingClientRect();});
+      pos.forEach(function(r,i){
+        var seen=Math.min(r.bottom,h)-Math.max(r.top,0), far=Math.abs((r.top+r.bottom)/2-h/2);
+        if(mouse){if(seen>0&&!off&&!cards[i]._l) make(cards[i]);}
+        else if(seen>r.height*.5&&far<best){best=far; top=r.top;}
+      });
+      cards.forEach(function(b,i){(!quiet&&(mouse?b===hot:top!==null&&Math.abs(pos[i].top-top)<4))?play(b):stop(b);});
+    }
+    function ask(){if(!wait) wait=setTimeout(pick,120);}
+    addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); document.addEventListener('visibilitychange',ask);
+    new MutationObserver(ask).observe(d,{attributes:true,attributeFilter:['open']});
+    cards.forEach(function(b){
+      var c=b.closest('.case')||b;                       // подпись под роликом тоже считается
+      c.addEventListener('mouseenter',function(){hot=b; if(mouse) pick();});
+      c.addEventListener('mouseleave',function(){if(hot===b) hot=null; if(mouse) pick();});
+    });
+    addEventListener('touchstart',function(){mouse=false; ask();},{once:true,passive:true});   // часть Android называет палец мышью
+    ask();
+  })();
+
+  // t.me в России открывается не у всех: ссылка работает как обычно, а ник заодно копируется и остаётся на экране
+  var tip=document.getElementById('tip'), tt=document.getElementById('tip-t');
+  function show(copied,n){
+    tt.innerHTML=(copied?'Ник <b>@'+n+'</b> скопирован. ':'Ник <b>@'+n+'</b>. ')+
+      'Если страница Telegram не открылась, вставьте ник в поиск или <a href="tg://resolve?domain='+n+'">откройте приложение</a>.';
+    tip.hidden=false;
+  }
+  document.querySelectorAll('.tg').forEach(function(a){
+    a.addEventListener('click',function(){
+      var n=a.dataset.n||'steepnovel';
+      if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText('@'+n).then(function(){show(true,n);},function(){show(false,n);});
+      else show(false,n);
+    });
+  });
+  document.getElementById('tip-x').addEventListener('click',function(){tip.hidden=true;});
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('video[autoplay]').forEach(function(v){v.removeAttribute('autoplay');v.pause();});
+})();
+</script>
+</body>
+</html>

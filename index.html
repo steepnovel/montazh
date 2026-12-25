@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Роман Герасимов — монтаж Reels и Shorts потоком</title>
-<meta name="description" content="Монтаж коротких роликов для экспертов, школ, блогеров и Telegram-каналов. Из записи на телефон или из текста поста. Первый ролик бесплатно.">
+<title>Монтаж видео через ИИ, Роман Герасимов</title>
+<meta name="description" content="Монтаж Reels, TikTok и Shorts через ИИ для экспертов, школ, блогеров и Telegram-каналов. От 800 ₽ за ролик, первый бесплатно.">
 <meta name="theme-color" content="#EEF2F7">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231D4F8A'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23FF7A4D'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Роман Герасимов — монтаж Reels и Shorts потоком">
-<meta property="og:description" content="70 роликов за декабрь. От 800 ₽ за ролик, первый бесплатно.">
+<meta property="og:title" content="Монтаж видео через ИИ, Роман Герасимов">
+<meta property="og:description" content="Быстро, дёшево и качественно. От 800 ₽ за ролик, первый бесплатно.">
 <meta property="og:image" content="https://steepnovel.github.io/montazh/p/og.jpg"><meta property="og:url" content="https://steepnovel.github.io/montazh/">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -79,15 +79,19 @@ h2{font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.028em;font
 .nav a{text-decoration:none}.nav a:hover{color:var(--ink)}
 .top .btn{padding:11px 20px;font-size:15px}
 /* первый экран */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;margin-top:-40px}
-.hero-text{display:flex;flex-direction:column;gap:26px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:'text side' 'me side';grid-template-rows:auto 1fr;gap:28px 48px;margin-top:-44px}
+.hero-text{grid-area:text;display:flex;flex-direction:column;gap:22px;padding-top:14px}
 .free{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
 .free i{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(43,196,138,.2);flex:none}
-.lead{font-size:20px;color:var(--muted);max-width:540px}
+.lead{font-size:20px;color:var(--muted);max-width:600px}
+.pts{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,auto);justify-content:start}
+.pts li{padding:0 26px}.pts li:first-child{padding-left:0}.pts li+li{border-left:2px solid rgba(29,79,138,.16)}
+.pts b{display:block;font-size:22px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.pts span{display:block;color:var(--muted);font-size:15px;line-height:1.35;margin-top:3px;max-width:150px}
 .row{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
-.price{line-height:1.3;color:var(--muted);font-size:15px}
+.price{line-height:1.3;color:var(--muted);font-size:15px;text-wrap:balance}
 .price b{display:block;font-size:19px;color:var(--ink);letter-spacing:-.01em}
-.hero-side{display:flex;justify-content:flex-end;position:relative}
+.hero-side{grid-area:side;align-self:start;display:flex;justify-content:flex-end;position:relative}
 .plate{width:min(370px,100%);padding:10px;border-radius:32px}
 .plate video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:23px;background:#0d1520;display:block}
 .fl{position:absolute;pointer-events:none;z-index:2;filter:drop-shadow(0 18px 24px rgba(29,79,138,.18));animation:float 7s ease-in-out infinite}
@@ -102,6 +106,15 @@ h2{font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.028em;font
 .reel:hover div{animation-play-state:paused}
 @keyframes reel{to{transform:translateX(-50%)}}
 /* работы */
+.me{grid-area:me;align-self:end;justify-self:start;padding:16px 22px 0;border-radius:22px;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:14px 20px}
+.me h2{font-size:15.5px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+.me h2 b{font-size:27px;letter-spacing:-.035em;color:var(--accent);font-weight:800;margin-right:6px}
+.me div+div{padding-left:20px;border-left:2px solid rgba(29,79,138,.16)}
+.me ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:3px}
+.me li{display:flex;flex-wrap:wrap;gap:0 9px;align-items:baseline;font-size:13px;line-height:1.4}
+.me li b{font-size:14px;font-weight:800;letter-spacing:-.01em}
+.me li span{color:var(--muted)}
+.me p{grid-column:1/-1;margin:0 -22px;padding:10px 22px 12px;background:rgba(29,79,138,.075);font-size:15px;line-height:1.4;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-wrap:balance}
 .works{display:flex;flex-direction:column;gap:20px;scroll-margin-top:16px}
 .works>h2{margin-bottom:8px}
 .cat{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;padding:32px;scroll-margin-top:16px}
@@ -119,13 +132,31 @@ h2{font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.028em;font
 .case{display:flex;flex-direction:column;min-width:0}
 .vbox{position:relative;display:block;width:100%;padding:0;border:0;border-radius:18px;overflow:hidden;background:#0d1520;cursor:pointer;aspect-ratio:9/16}
 .vbox img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s ease}
-.vbox:hover img{transform:scale(1.03)}
+.vbox:hover img,.vbox:hover video{transform:scale(1.03)}
+.vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s ease,transform .5s ease;pointer-events:none}
+.vbox video.on{opacity:1}
 .play{position:absolute;left:10px;bottom:10px;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .play:after{content:"";position:absolute;left:16px;top:12px;border:9px solid transparent;border-left:14px solid var(--ink);border-right:0}
 .dur{position:absolute;right:10px;bottom:18px;font-family:var(--mono);font-size:12px;line-height:1;background:rgba(8,14,22,.66);color:#fff;padding:6px 8px;border-radius:8px}
 .case small{color:var(--accent);font-weight:700;font-size:13px;line-height:1.3;margin-top:12px}
 .case b{font-size:16.5px;line-height:1.25;letter-spacing:-.01em;margin-top:3px}
 .case p{color:var(--muted);font-size:14px;line-height:1.42;margin-top:6px}
+.vbox.wide{aspect-ratio:16/9}
+/* переход к ИИ-работам и сама страница ai.html */
+.btn.sec{background:var(--accent);color:#fff;box-shadow:0 12px 28px -12px rgba(29,79,138,.7)}
+.ai{display:grid;grid-template-columns:1fr 1.15fr;gap:32px 48px;padding:36px;align-items:center;text-decoration:none}
+.ai h2{font-size:clamp(26px,2.7vw,38px)}
+.ai-l{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.ai-l p{color:var(--muted);max-width:440px}
+.ai-r{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px}
+.ai-r img{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:16px;display:block}
+.hero.solo{grid-template-columns:1fr;grid-template-areas:'text';margin-top:-24px}
+.hero.solo .lead{max-width:640px}
+.feat{display:grid;grid-template-columns:1.55fr 1fr;gap:28px 40px;padding:32px;align-items:center}
+.feat small{display:block;color:var(--accent);font-weight:700;font-size:15px}
+.feat h2{font-size:clamp(26px,2.7vw,38px);margin-top:8px}
+.feat p{color:var(--muted);margin-top:14px}
+.cases.w2{grid-template-columns:repeat(2,minmax(0,1fr))}
 /* как работаю */
 .how{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;scroll-margin-top:32px}
 .how-l{display:flex;flex-direction:column;gap:18px}
@@ -143,7 +174,7 @@ h2{font-size:clamp(30px,3.6vw,48px);line-height:1.08;letter-spacing:-.028em;font
 /* просмотр ролика */
 dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:none;margin:auto}
 dialog::backdrop{background:rgba(9,15,24,.88)}
-.dlg{display:flex;flex-direction:column;gap:12px;width:min(92vw,calc(84vh*9/16))}
+.dlg{display:flex;flex-direction:column;gap:12px;width:min(92vw,calc(84vh*var(--vr,.5625)))}
 .dlg video{width:100%;max-height:84vh;border-radius:20px;background:#000;display:block}
 .dlg div{display:flex;justify-content:space-between;align-items:center;gap:16px;font-weight:700}
 .dlg button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:24px;line-height:1;cursor:pointer}
@@ -154,6 +185,11 @@ dialog::backdrop{background:rgba(9,15,24,.88)}
 .tip a{font-weight:700;color:#FFB59A}
 .tip button{position:absolute;right:8px;top:8px;width:40px;height:40px;border:0;background:none;color:#fff;font-size:22px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.fl,.reel div{animation:none}html{scroll-behavior:auto}}
+@media (max-width:1180px){
+  .fl{display:none}
+  .me{grid-template-columns:1fr}
+  .me div+div{padding:16px 0 0;border-left:0;border-top:2px solid rgba(29,79,138,.16)}
+}
 @media (max-width:1100px){
   .cat{grid-template-columns:1fr;gap:24px}
   .cat .about{max-width:620px}
@@ -162,10 +198,12 @@ dialog::backdrop{background:rgba(9,15,24,.88)}
 @media (max-width:900px){
   .wrap{padding:14px 16px 32px;gap:64px}
   .nav,.fl{display:none}
-  .hero{grid-template-columns:1fr;gap:32px;margin-top:-36px}
+  .hero{grid-template-columns:1fr;grid-template-areas:'text' 'side' 'me';grid-template-rows:none;gap:32px;margin-top:-36px}
+  .hero-text{padding-top:0}
   .hero-side{justify-content:center}
   .plate{width:min(330px,100%)}
   .how{grid-template-columns:1fr;gap:28px}
+  .ai,.feat{grid-template-columns:1fr}
   .cta{flex-direction:column;align-items:flex-start}
   .foot{margin-top:-36px}
 }
@@ -173,8 +211,18 @@ dialog::backdrop{background:rgba(9,15,24,.88)}
   .top{padding:8px 8px 8px 18px}
   .long{display:none}
   .lead{font-size:18px}
+  .pts{grid-template-columns:auto 1fr;gap:8px 14px;align-items:baseline}
+  .pts li{display:contents}
+  .pts b{font-size:19px}.pts span{margin:0;max-width:none}
   .reel img{height:200px}
   .dec-h{gap:8px}
+  .me{padding:20px 20px 0;justify-self:stretch}
+  .me p{margin:0 -20px;padding:14px 20px 16px}
+  .ai{padding:26px 20px}
+  .ai-r{gap:8px}
+  .ai-r img{border-radius:12px}
+  .feat{padding:16px 16px 26px}
+  .cases.w2{grid-template-columns:1fr}
   .cat{padding:22px 16px 26px;border-radius:26px}
   .cases,.cases.n3,.cases.n2{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
   .cases.n3 .case:last-child{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;grid-template-rows:auto auto 1fr}
@@ -193,18 +241,23 @@ dialog::backdrop{background:rgba(9,15,24,.88)}
   <div class="wrap">
     <header class="g top">
       <a class="brand" href="#top">Роман Герасимов</a>
-      <nav class="nav" aria-label="Разделы"><a href="#works">Работы и цены</a><a href="#how">Как работаю</a></nav>
+      <nav class="nav" aria-label="Разделы"><a href="#works">Работы и цены</a><a href="ai.html">ИИ-видео</a><a href="#how">Как работаю</a></nav>
       <a class="btn tg" href="https://t.me/steepnovel" target="_blank" rel="noopener"><span class="long">Написать в&nbsp;</span>Telegram</a>
     </header>
 
     <section class="hero" aria-labelledby="h1">
       <div class="hero-text">
         <p class="free"><i aria-hidden="true"></i>Беру проекты на январь</p>
-        <h1 id="h1">Монтаж Reels и&nbsp;Shorts <em>потоком</em></h1>
-        <p class="lead">Присылаете запись с телефона или текст поста. На следующий день забираете готовый ролик с субтитрами и графикой.</p>
+        <h1 id="h1">Монтаж видео <em>через&nbsp;ИИ</em></h1>
+        <p class="lead">Присылаете запись с&nbsp;телефона или текст поста. Получаете Reels, TikTok или Shorts с&nbsp;субтитрами и&nbsp;графикой.</p>
+        <ul class="pts">
+          <li><b>Быстро</b><span>готовый ролик в&nbsp;течение&nbsp;дня</span></li>
+          <li><b>Дёшево</b><span>от&nbsp;800&nbsp;₽ за&nbsp;ролик</span></li>
+          <li><b>Качественно</b><span>каждый ролик проверяю&nbsp;сам</span></li>
+        </ul>
         <div class="row">
-          <a class="btn tg" href="https://t.me/steepnovel" target="_blank" rel="noopener">Прислать первый ролик</a>
-          <p class="price"><b>от 800 ₽ за ролик</b>Первый сделаю бесплатно</p>
+          <a class="btn tg" href="https://t.me/steepnovel" target="_blank" rel="noopener">Прислать видео</a>
+          <p class="price"><b>Не верите?</b>Проверьте на&nbsp;своём видео, первый ролик бесплатно</p>
         </div>
       </div>
       <div class="hero-side">
@@ -213,32 +266,55 @@ dialog::backdrop{background:rgba(9,15,24,.88)}
         <img class="fl" src="i/bg_timeline.webp" alt="" aria-hidden="true" style="width:168px;right:calc(min(370px,100%) - 40px);bottom:-34px;--rot:2deg;animation-duration:10s;animation-delay:-1s">
         <figure class="g plate"><video autoplay muted loop playsinline preload="auto" poster="p/showreel.jpg" src="v/showreel.mp4" aria-label="Шоурил, фрагменты работ"></video></figure>
       </div>
+      <div class="g me">
+        <div>
+          <h2><b>6&nbsp;лет</b>в&nbsp;маркетинге</h2>
+          <ul>
+            <li><b>Авиасейлс</b><span>маркетолог</span></li>
+            <li><b>Умскул</b><span>отвечал за&nbsp;трафик</span></li>
+          </ul>
+        </div>
+        <div>
+          <h2><b>Видео</b>для&nbsp;ТВ и&nbsp;брендов</h2>
+          <ul>
+            <li><b>Телеканал «Карусель»</b><span>мультфильм</span></li>
+            <li><b>Сериал, кадры в&nbsp;нейросетях</b></li>
+            <li><b>Arq8, США</b><span>реклама</span></li>
+          </ul>
+        </div>
+        <p>Сам запускал рекламу и&nbsp;понимаю, какие ролики досматривают до&nbsp;конца</p>
+      </div>
     </section>
 
     <section class="dec" aria-labelledby="h-dec">
-      <div class="dec-h"><h2 id="h-dec">70 роликов за декабрь</h2><p>Шесть преподавателей одной онлайн-школы, у каждого свой стиль субтитров и графики.</p></div>
-      <div class="reel" aria-hidden="true"><div><img src="i/dec.webp" alt="" width="5928" height="384"><img src="i/dec.webp" alt="" width="5928" height="384"></div></div>
+      <div class="dec-h"><h2 id="h-dec">134 ролика за декабрь</h2><p>Шесть преподавателей одной онлайн-школы, у каждого свой стиль субтитров и графики.</p></div>
+      <div class="reel" aria-hidden="true"><div><img src="i/dec.webp" alt="" width="6156" height="384"><img src="i/dec.webp" alt="" width="6156" height="384"></div></div>
     </section>
 
     <section class="works" id="works" aria-labelledby="h-works">
       <h2 id="h-works">Работы и цены</h2>
-      <section class="g cat" id="heads"><div class="cat-h"><span class="icw"><img class="ico" src="i/heads.png" alt=""><img class="ico anim" src="i/heads.webp" alt="" loading="lazy"></span><h3>Говорящая голова и эксперты</h3><span class="pr">от 800 ₽</span><p class="about">Эксперт записал видео на телефон. Я убираю паузы, дубли и оговорки, ставлю субтитры, плашки и графику под смысл фраз, свожу звук. Стиль под каждого свой.</p></div><div class="cases n8"><article class="case"><button class="vbox" data-v="u-petr" data-t="Памятник Петру" aria-label="Смотреть: Памятник Петру"><img src="p/u-petr.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">3:00</span></button><small>Анимация под смысл фраз</small><b>Памятник Петру</b><p>Экзамен складывается в здание на трёх колоннах, а «Пётр на коне» превращается в Фальконе.</p></article><article class="case"><button class="vbox" data-v="u-pyaterki" data-t="Пятёрки, а знаний ноль" aria-label="Смотреть: Пятёрки, а знаний ноль"><img src="p/u-pyaterki.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">4:43</span></button><small>Мысль видно без звука</small><b>Пятёрки, а знаний ноль</b><p>Список событий на глазах собирается в сеть. Зубрёжка падает по кривой забывания.</p></article><article class="case"><button class="vbox" data-v="u-zachem" data-t="Зачем нужна история" aria-label="Смотреть: Зачем нужна история"><img src="p/u-zachem.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">4:08</span></button><small>Графики вместо плашек</small><b>Зачем нужна история</b><p>Говорящий перечисляет навыки, и диаграмма растёт вместе с его речью.</p></article><article class="case"><button class="vbox" data-v="d-krug" data-t="Круги кровообращения" aria-label="Смотреть: Круги кровообращения"><img src="p/d-krug.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">1:59</span></button><small>Схема рисуется по ходу речи</small><b>Круги кровообращения</b><p>Объяснение сложной темы. Шаги схемы появляются ровно на тех словах, где о них говорят.</p></article><article class="case"><button class="vbox" data-v="d-shiny" data-t="Шины на ОГЭ" aria-label="Смотреть: Шины на ОГЭ"><img src="p/d-shiny.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">1:17</span></button><small>Из 8 минут записи</small><b>Шины на ОГЭ</b><p>Дубли, паузы и поиск нужного слова остались за кадром. В ролике одна цельная подача на 1:17.</p></article><article class="case"><button class="vbox" data-v="d-obs" data-t="Задача про распады" aria-label="Смотреть: Задача про распады"><img src="p/d-obs.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:54</span></button><small>Экран и лицо</small><b>Задача про распады</b><p>Запись урока из OBS. Решение на экране, преподаватель внизу, лишнее ожидание вырезано.</p></article><article class="case"><button class="vbox" data-v="d-chuma" data-t="Танцевальная чума" aria-label="Смотреть: Танцевальная чума"><img src="p/d-chuma.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:11</span></button><small>Тренд без слов</small><b>Танцевальная чума</b><p>Шесть окон на одном экране под музыку, вопрос зрителю в конце. 11 секунд.</p></article><article class="case"><button class="vbox" data-v="umsk-bio" data-t="Череп человека за минуту" aria-label="Смотреть: Череп человека за минуту"><img src="p/umsk-bio.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:49</span></button><small>Разбор задания</small><b>Череп человека за минуту</b><p>Задание, стрелки и пометки от руки прямо поверх рисунка.</p></article></div></section>
-<section class="g cat" id="text"><div class="cat-h"><span class="icw"><img class="ico" src="i/text.png" alt=""><img class="ico anim" src="i/text.webp" alt="" loading="lazy"></span><h3>Ролики из текста, без съёмки</h3><span class="pr">от 1 000 ₽</span><p class="about">Берёте готовый пост, я делаю из него вертикальный ролик. Голос, скриншоты и иллюстрации из первоисточников, графика, субтитры.</p></div><div class="cases n3"><article class="case"><button class="vbox" data-v="pods-1" data-t="Claude убил Instagram" aria-label="Смотреть: Claude убил Instagram"><img src="p/pods-1.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">1:02</span></button><small>Пост канала про ИИ</small><b>Claude убил Instagram</b><p>Серия для Telegram-канала про нейросети. Больше 15 роликов за месяц.</p></article><article class="case"><button class="vbox" data-v="pods-2" data-t="5 коннекторов ChatGPT" aria-label="Смотреть: 5 коннекторов ChatGPT"><img src="p/pods-2.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:57</span></button><small>Список из поста</small><b>5 коннекторов ChatGPT</b><p>Каждый пункт показан на настоящем интерфейсе сервиса, источник подписан.</p></article><article class="case"><button class="vbox" data-v="razrez" data-t="Как строят метро" aria-label="Смотреть: Как строят метро"><img src="p/razrez.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">1:08</span></button><small>Объясняшка с анимацией</small><b>Как строят метро</b><p>Сценарий, рисованные схемы, озвучка и звук. Ни одного снятого кадра. Такой ролик от 3 000 ₽.</p></article></div></section>
-<section class="g cat" id="motion"><div class="cat-h"><span class="icw"><img class="ico" src="i/motion.png" alt=""><img class="ico anim" src="i/motion.webp" alt="" loading="lazy"></span><h3>Реклама, моушн, заставки</h3><span class="pr">от 2 000 ₽</span><p class="about">Собираю анимацию кодом, поэтому серию с новыми текстами или цифрами делаю быстро. Для рекламы даю несколько вариантов начала, чтобы было что тестировать.</p></div><div class="cases n2"><article class="case"><button class="vbox" data-v="reis" data-t="Pre-flight" aria-label="Смотреть: Pre-flight"><img src="p/reis.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:15</span></button><small>На английском, с персонажем</small><b>Pre-flight</b><p>Рисованные сцены и субтитры по словам. Такой ролик от 5 000 ₽.</p></article><article class="case"><button class="vbox" data-v="zast" data-t="Заставка рубрики" aria-label="Смотреть: Заставка рубрики"><img src="p/zast.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:04</span></button><small>Заставка для серии</small><b>Заставка рубрики</b><p>Четыре секунды в цветах школы, меняется только номер варианта.</p></article></div></section>
+      <section class="g cat" id="heads"><div class="cat-h"><span class="icw"><img class="ico" src="i/heads.png" alt=""><img class="ico anim" src="i/heads.webp" alt="" loading="lazy"></span><h3>Говорящая голова и эксперты</h3><span class="pr">от 800 ₽</span><p class="about">Эксперт записал видео на телефон. Я убираю паузы, дубли и оговорки, ставлю субтитры, плашки и графику под смысл фраз, свожу звук. Стиль под каждого свой.</p></div><div class="cases n8"><article class="case"><button class="vbox" data-v="u-zachem" data-t="Зачем нужна история" data-l aria-label="Смотреть: Зачем нужна история"><img src="p/u-zachem.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">4:08</span></button><small>Графики вместо плашек</small><b>Зачем нужна история</b><p>Говорящий перечисляет навыки, и диаграмма растёт вместе с его речью.</p></article><article class="case"><button class="vbox" data-v="d-shiny" data-p="d-shiny-2" data-t="Шины на ОГЭ" data-l aria-label="Смотреть: Шины на ОГЭ"><img src="p/d-shiny-2.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">1:17</span></button><small>Из 8 минут записи</small><b>Шины на ОГЭ</b><p>Дубли, паузы и поиск нужного слова остались за кадром. В ролике одна цельная подача на 1:17.</p></article><article class="case"><button class="vbox" data-v="d-krug" data-t="Круги кровообращения" data-l aria-label="Смотреть: Круги кровообращения"><img src="p/d-krug.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">1:59</span></button><small>Схема рисуется по ходу речи</small><b>Круги кровообращения</b><p>Объяснение сложной темы. Шаги схемы появляются ровно на тех словах, где о них говорят.</p></article><article class="case"><button class="vbox" data-v="u-pyaterki" data-t="Пятёрки, а знаний ноль" data-l aria-label="Смотреть: Пятёрки, а знаний ноль"><img src="p/u-pyaterki.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">4:43</span></button><small>Мысль видно без звука</small><b>Пятёрки, а знаний ноль</b><p>Список событий на глазах собирается в сеть. Зубрёжка падает по кривой забывания.</p></article><article class="case"><button class="vbox" data-v="laba" data-t="Три вещи для ОГЭ по физике" data-l aria-label="Смотреть: Три вещи для ОГЭ по физике"><img src="p/laba.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:44</span></button><small>Графика на весь экран</small><b>Три вещи для ОГЭ по физике</b><p>Таблица заполняется под речь, ошибку обводит красная ручка, а шкала баллов падает со 100% до нуля.</p></article><article class="case"><button class="vbox" data-v="d-chuma" data-t="Танцевальная чума" data-l aria-label="Смотреть: Танцевальная чума"><img src="p/d-chuma.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:11</span></button><small>Тренд без слов</small><b>Танцевальная чума</b><p>Шесть окон на одном экране под музыку, вопрос зрителю в конце. 11 секунд.</p></article><article class="case"><button class="vbox" data-v="u-petr" data-t="Памятник Петру" data-l aria-label="Смотреть: Памятник Петру"><img src="p/u-petr.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">3:00</span></button><small>Анимация под смысл фраз</small><b>Памятник Петру</b><p>Экзамен складывается в здание на трёх колоннах, а «Пётр на коне» превращается в Фальконе.</p></article><article class="case"><button class="vbox" data-v="umsk-bio" data-t="Череп человека за минуту" data-l aria-label="Смотреть: Череп человека за минуту"><img src="p/umsk-bio.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:49</span></button><small>Разбор задания</small><b>Череп человека за минуту</b><p>Задание, стрелки и пометки от руки прямо поверх рисунка.</p></article></div></section>
+<section class="g cat" id="text"><div class="cat-h"><span class="icw"><img class="ico" src="i/text.png" alt=""><img class="ico anim" src="i/text.webp" alt="" loading="lazy"></span><h3>Ролики из текста, без съёмки</h3><span class="pr">от 1 000 ₽</span><p class="about">Берёте готовый пост, я делаю из него вертикальный ролик. Голос, скриншоты и иллюстрации из первоисточников, графика, субтитры.</p></div><div class="cases n3"><article class="case"><button class="vbox" data-v="pods-1" data-t="Claude убил Instagram" data-l aria-label="Смотреть: Claude убил Instagram"><img src="p/pods-1.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">1:02</span></button><small>Пост канала про ИИ</small><b>Claude убил Instagram</b><p>Серия для Telegram-канала про нейросети. Больше 15 роликов за месяц.</p></article><article class="case"><button class="vbox" data-v="pods-2" data-t="5 коннекторов ChatGPT" data-l aria-label="Смотреть: 5 коннекторов ChatGPT"><img src="p/pods-2.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:57</span></button><small>Список из поста</small><b>5 коннекторов ChatGPT</b><p>Каждый пункт показан на настоящем интерфейсе сервиса, источник подписан.</p></article><article class="case"><button class="vbox" data-v="razrez" data-t="Как строят метро" data-l aria-label="Смотреть: Как строят метро"><img src="p/razrez.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">1:08</span></button><small>Объясняшка с анимацией</small><b>Как строят метро</b><p>Сценарий, рисованные схемы, озвучка и звук. Ни одного снятого кадра. Такой ролик от 3 000 ₽.</p></article></div></section>
+<section class="g cat" id="motion"><div class="cat-h"><span class="icw"><img class="ico" src="i/motion.png" alt=""><img class="ico anim" src="i/motion.webp" alt="" loading="lazy"></span><h3>Реклама, моушн, 3D</h3><span class="pr">о цене договоримся</span><p class="about">Цена зависит от задачи. Заставка на четыре секунды обойдётся совсем недорого, ролик с персонажем дороже. Пришлите пример или опишите идею, сумму назову до начала работы.</p></div><div class="cases n3"><article class="case"><button class="vbox" data-v="lovin" data-t="Бургер с тянущимся сыром" data-l aria-label="Смотреть: Бургер с тянущимся сыром"><img src="p/lovin.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:24</span></button><small>Туториал для блога</small><b>Бургер с тянущимся сыром</b><p>Сыр стекает на логотип, а дальше по шагам показано, как сделать такое в нейросети.</p></article><article class="case"><button class="vbox" data-v="reis" data-t="Pre-flight" data-l aria-label="Смотреть: Pre-flight"><img src="p/reis.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:15</span></button><small>На английском, с персонажем</small><b>Pre-flight</b><p>Рисованные сцены и субтитры по словам. Такой ролик от 5 000 ₽.</p></article><article class="case"><button class="vbox" data-v="zast" data-t="Заставка рубрики" data-l aria-label="Смотреть: Заставка рубрики"><img src="p/zast.jpg" alt="" loading="lazy"><i class="play"></i><span class="dur">0:04</span></button><small>Заставка для серии</small><b>Заставка рубрики</b><p>Четыре секунды в цветах школы, меняется только номер варианта.</p></article></div></section>
     </section>
 
     <section class="how" id="how" aria-labelledby="h-how">
-      <div class="how-l"><h2 id="h-how">Как начать</h2><p>Работаю как самозанятый, на каждую оплату даю чек. Четыре года вёл рекламу онлайн-школы, поэтому смотрю на ролик ещё и глазами того, кому нужны заявки.</p></div>
+      <div class="how-l"><h2 id="h-how">Как начать</h2></div>
       <ol class="steps">
-        <li><span class="k">1</span><div><b>Присылаете исходник</b><p>Видео с телефона, запись эфира или ссылку на пост. И ролик, который вам нравится.</p></div></li>
-        <li><span class="k">2</span><div><b>На следующий день смотрите результат</b><p>Собираю в ваших цветах и шрифтах. Первый ролик бесплатно, правки вношу в тот же день.</p></div></li>
-        <li><span class="k">3</span><div><b>Договариваемся о потоке</b><p>Стиль уже собран, поэтому дальше выходит 2–3 ролика в день. На объём от 20 роликов в месяц считаю цену отдельно.</p></div></li>
+        <li><span class="k">1</span><div><b>Присылаете исходник</b><p>Видео с телефона, запись эфира или ссылку на пост. И&nbsp;референс, в&nbsp;стиле которого нужно смонтировать.</p></div></li>
+        <li><span class="k">2</span><div><b>Присылаю готовый ролик в&nbsp;течение дня</b><p>Первый тестовый ролик бесплатно.</p></div></li>
+        <li><span class="k">3</span><div><b>Договариваемся о потоке</b><p>После утверждения единого стиля готов выдавать в&nbsp;день до&nbsp;10&nbsp;видео. На&nbsp;объём от&nbsp;30&nbsp;роликов в&nbsp;месяц считаем цену отдельно.</p></div></li>
       </ol>
     </section>
 
     <section class="g cta" id="contact" aria-labelledby="h-cta">
       <div><h2 id="h-cta">Пришлите одно видео</h2><p>Смонтирую его бесплатно, и станет понятно, подходим ли мы друг другу. В Telegram я <span class="nick">@steepnovel</span>, отвечаю в течение дня.</p></div>
       <a class="btn tg" href="https://t.me/steepnovel" target="_blank" rel="noopener">Написать в&nbsp;Telegram</a>
+    </section>
+
+    <section class="g ai" aria-labelledby="h-ai">
+      <div class="ai-l"><h2 id="h-ai">Также делаю видео в&nbsp;нейросетях</h2><p>Мультфильм для телеканала «Карусель», реклама для бренда из США, сериал про зубы для клиники.</p><a class="btn sec" href="ai.html">Смотреть ИИ-работы</a></div>
+      <div class="ai-r" aria-hidden="true"><img src="p/ai-kar-v.jpg" alt="" loading="lazy"><img src="p/ai-arq8.jpg" alt="" loading="lazy"><img src="p/ai-dental.jpg" alt="" loading="lazy"></div>
     </section>
 
     <footer class="foot"><span>Роман Герасимов, монтаж коротких роликов</span><span>Telegram @steepnovel</span></footer>
@@ -255,7 +331,7 @@ dialog::backdrop{background:rgba(9,15,24,.88)}
   function shut(){vid.pause(); vid.removeAttribute('src'); vid.load(); document.documentElement.style.overflow='';}
   document.querySelectorAll('[data-v]').forEach(function(b){
     b.addEventListener('click',function(){
-      ttl.textContent=b.dataset.t||''; vid.poster='p/'+b.dataset.v+'.jpg'; vid.src='v/'+b.dataset.v+'.mp4';
+      ttl.textContent=b.dataset.t||''; d.firstElementChild.style.setProperty('--vr',b.dataset.r||'.5625'); vid.poster='p/'+(b.dataset.p||b.dataset.v)+'.jpg'; vid.src='v/'+b.dataset.v+'.mp4';
       d.showModal(); document.documentElement.style.overflow='hidden';
       var p=vid.play(); if(p) p.catch(function(){/* браузер запретил автозапуск: у ролика есть кнопка */});
     });
@@ -264,17 +340,63 @@ dialog::backdrop{background:rgba(9,15,24,.88)}
   d.addEventListener('click',function(e){if(e.target===d) d.close();});
   document.getElementById('dlg-x').addEventListener('click',function(){d.close();});
 
+  // Живые обложки. С мышью играет карточка под курсором, на телефоне (курсора нет) — ряд, который ближе всех к центру экрана.
+  // Петля грузится, когда карточка показалась на экране. Энергосбережение, экономия трафика, «меньше движения» — остаётся обычная обложка.
+  (function(){
+    var cards=[].slice.call(document.querySelectorAll('[data-l]')), net=navigator.connection||{}, hot=null, off=false, wait=0;
+    var mouse=matchMedia('(hover: hover) and (pointer: fine)').matches;
+    if(!cards.length||net.saveData||/2g/.test(net.effectiveType||'')||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function make(b){
+      var v=document.createElement('video'); b._l=v; v.muted=true; v.loop=true; v.playsInline=true; v.preload='auto';
+      v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true'); v.tabIndex=-1; v.disablePictureInPicture=true;
+      v.addEventListener('playing',function(){if(b._on) v.classList.add('on');});
+      v.src='l/'+(b.dataset.p||b.dataset.v)+'.mp4'; b.insertBefore(v,b.querySelector('.play'));
+    }
+    function play(b){
+      if(b._on||off) return;
+      if(!b._l) make(b);
+      b._on=true; clearTimeout(b._r);
+      var p=b._l.play(); if(p) p.catch(function(e){if(e.name==='NotAllowedError'){off=true; cards.forEach(stop);}});   // iPhone в энергосбережении: больше не пробуем
+    }
+    function stop(b){
+      if(!b._on) return;
+      b._on=false; b._l.pause(); b._l.classList.remove('on');
+      b._r=setTimeout(function(){if(!b._on&&b._l.readyState) b._l.currentTime=0;},320);   // в следующий раз анимация начнётся сначала
+    }
+    function pick(){
+      wait=0;
+      var h=innerHeight, best=1e9, top=null, quiet=off||d.open||document.hidden, pos=cards.map(function(b){return b.getBoundingClientRect();});
+      pos.forEach(function(r,i){
+        var seen=Math.min(r.bottom,h)-Math.max(r.top,0), far=Math.abs((r.top+r.bottom)/2-h/2);
+        if(mouse){if(seen>0&&!off&&!cards[i]._l) make(cards[i]);}
+        else if(seen>r.height*.5&&far<best){best=far; top=r.top;}
+      });
+      cards.forEach(function(b,i){(!quiet&&(mouse?b===hot:top!==null&&Math.abs(pos[i].top-top)<4))?play(b):stop(b);});
+    }
+    function ask(){if(!wait) wait=setTimeout(pick,120);}
+    addEventListener('scroll',ask,{passive:true}); addEventListener('resize',ask); document.addEventListener('visibilitychange',ask);
+    new MutationObserver(ask).observe(d,{attributes:true,attributeFilter:['open']});
+    cards.forEach(function(b){
+      var c=b.closest('.case')||b;                       // подпись под роликом тоже считается
+      c.addEventListener('mouseenter',function(){hot=b; if(mouse) pick();});
+      c.addEventListener('mouseleave',function(){if(hot===b) hot=null; if(mouse) pick();});
+    });
+    addEventListener('touchstart',function(){mouse=false; ask();},{once:true,passive:true});   // часть Android называет палец мышью
+    ask();
+  })();
+
   // t.me в России открывается не у всех: ссылка работает как обычно, а ник заодно копируется и остаётся на экране
   var tip=document.getElementById('tip'), tt=document.getElementById('tip-t');
-  function show(copied){
-    tt.innerHTML=(copied?'Ник <b>@steepnovel</b> скопирован. ':'Мой ник <b>@steepnovel</b>. ')+
-      'Если страница Telegram не открылась, вставьте ник в поиск или <a href="tg://resolve?domain=steepnovel">откройте приложение</a>.';
+  function show(copied,n){
+    tt.innerHTML=(copied?'Ник <b>@'+n+'</b> скопирован. ':'Ник <b>@'+n+'</b>. ')+
+      'Если страница Telegram не открылась, вставьте ник в поиск или <a href="tg://resolve?domain='+n+'">откройте приложение</a>.';
     tip.hidden=false;
   }
   document.querySelectorAll('.tg').forEach(function(a){
     a.addEventListener('click',function(){
-      if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText('@steepnovel').then(function(){show(true);},function(){show(false);});
-      else show(false);
+      var n=a.dataset.n||'steepnovel';
+      if(navigator.clipboard&&window.isSecureContext) navigator.clipboard.writeText('@'+n).then(function(){show(true,n);},function(){show(false,n);});
+      else show(false,n);
     });
   });
   document.getElementById('tip-x').addEventListener('click',function(){tip.hidden=true;});
