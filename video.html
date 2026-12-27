@@ -232,16 +232,17 @@ h1{font-size:min(8.5vw,24svh);line-height:.97!important}.act{margin-top:30px}
 .hit small{display:block;font-weight:600;font-size:15px;line-height:1.35;margin-top:12px}
 .on{grid-column:1/-1;font-size:14px;margin-top:26px;opacity:.8}.on a{color:inherit}
 /* отзывы */
-.rev{background:var(--blue);color:#fff;padding:76px var(--g) 84px}
+.rev{background:var(--blue);color:#fff;padding:70px var(--g) 60px}
 .rev h2{font-size:clamp(56px,9vw,150px)}
-.msgs{display:grid;grid-template-columns:1.2fr 1fr;gap:34px 26px;margin-top:40px;align-items:start}
+.msgs{display:grid;grid-template-columns:1.2fr 1fr;grid-template-rows:auto 1fr;gap:26px;margin-top:34px;align-items:start}
+.big1{grid-column:2;grid-row:1/3}.sm{width:58%}   /* «Готово» мельче и сразу под первым отзывом: Роман, 27.12 */
 .msg{margin:0}.msg a{display:block}.msg img{display:block;width:100%;height:auto;border-radius:26px}
 .msg figcaption{margin-top:14px;font-weight:700;font-size:17px}
 .ph{border:2px dashed currentColor;border-radius:26px;min-height:130px;display:grid;place-items:center;font-weight:700;opacity:.6}
 @media (max-width:900px){h1{font-size:24.5vw;line-height:1.03!important}.mob{display:inline}.desk{display:none}.pay{max-width:none}
   .hits{grid-template-columns:minmax(0,1fr);padding:92px var(--g) 50px;gap:34px}.hits h2{font-size:12.6vw}.hits h2 strong{font-size:59vw}
   .row{gap:10px}.hit .v{border-width:4px;border-radius:18px}.hit>b{font-size:27px;padding:6px 9px 4px;margin-top:-18px;border-radius:9px}.hit small{font-size:12px}
-  .msgs{grid-template-columns:minmax(0,1fr);gap:28px}.msg img,.ph{border-radius:16px}.msg a{margin:0 calc(8px - var(--g))}}
+  .msgs{grid-template-columns:minmax(0,1fr);gap:24px}.big1{grid-column:auto;grid-row:auto}.sm{width:74%}.msg img,.ph{border-radius:16px}.msg a{margin:0 calc(8px - var(--g))}}
 </style>
 </head>
 <body>
@@ -282,8 +283,8 @@ h1{font-size:min(8.5vw,24svh);line-height:.97!important}.act{margin-top:30px}
   <h2 class="big">Кто уже со&nbsp;мной работал</h2>
   <div class="msgs">
     <figure class="msg"><a href="s/otzyv-3.png" target="_blank"><img src="s/otzyv-3.png" width="982" height="218" alt="Роман, спасибо за монтаж! У меня туристический бизнес, и мне нужны были рилсы для личного travel-блога и для аккаунта кэмпов. Всё было готово уже за 1 день, быстро и качественно, все мои правки учтены. Я очень довольна результатом, и заявки пошли сразу! Рекомендую Романа всем, кому нужен монтаж роликов"></a><figcaption>Тревел-блогер, организатор кэмпов</figcaption></figure>
-    <figure class="msg"><a href="s/otzyv-1.png" target="_blank"><img src="s/otzyv-1.png" width="976" height="392" alt="У Ромы очень круто получается монтировать видео, так ещё и с ним всегда приятно работать: чёткое соблюдение дедлайнов, оперативные правки, учёт всех просьб. Обязательно обращусь к Роме вновь, очень помогает в работе!"></a><figcaption>Ксения, продюсер Умскул</figcaption></figure>
-    <figure class="msg"><a href="s/otzyv-2.png" target="_blank"><img src="s/otzyv-2.png" width="1040" height="301" alt="Готово. Ооооой, спасиииибо! Прикольно вышло)"></a><figcaption>Она же, про мультик для школы</figcaption></figure>
+    <figure class="msg big1"><a href="s/otzyv-1.png" target="_blank"><img src="s/otzyv-1.png" width="976" height="392" alt="У Ромы очень круто получается монтировать видео, так ещё и с ним всегда приятно работать: чёткое соблюдение дедлайнов, оперативные правки, учёт всех просьб. Обязательно обращусь к Роме вновь, очень помогает в работе!"></a><figcaption>Ксения, продюсер Умскул</figcaption></figure>
+    <figure class="msg sm"><a href="s/otzyv-2.png" target="_blank"><img src="s/otzyv-2.png" width="1040" height="301" alt="Готово. Ооооой, спасиииибо! Прикольно вышло)"></a></figure>
   </div>
 </section>
 
