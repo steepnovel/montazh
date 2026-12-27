@@ -239,18 +239,37 @@ h1{font-size:min(8.5vw,24svh);line-height:.97!important}.act{margin-top:30px}
 .msg{margin:0}.msg a{display:block}.msg img{display:block;width:100%;height:auto;border-radius:26px}
 .msg figcaption{margin-top:14px;font-weight:700;font-size:17px}
 .ph{border:2px dashed currentColor;border-radius:26px;min-height:130px;display:grid;place-items:center;font-weight:700;opacity:.6}
+/* рамка как у настоящего телефона: видео 9:16 целиком, над и под ним размытое продолжение кадра (панель приложения Роман убрал), сверху вырез камеры. Пропорции iPhone 17: экран 1 : 2,17 (Роман, 27.12) */
+.dev{position:relative;background:#0d0a09;padding:8px;border-radius:50px;transform:rotate(3deg);box-shadow:0 0 0 2px #3b3431}
+.dev:before,.dev:after{content:"";position:absolute;width:4px;border-radius:2px;background:#3b3431}.dev:before{right:-5px;top:27%;height:13%}.dev:after{left:-5px;top:22%;height:7%;box-shadow:0 56px #3b3431}
+.cmp{aspect-ratio:540/1172;border:0;border-radius:0;overflow:visible;transform:none;background:none}.cmp canvas{border-radius:42px}
+.cmp i{z-index:1;background:none}.cmp b{top:-26px;z-index:2;font-size:15px;padding:9px 15px}.cmp .a{left:-24px}.cmp .z{right:-24px;box-shadow:0 0 0 2px var(--ink)}
+.isl{position:absolute;z-index:1;top:20px;left:50%;width:27%;height:22px;margin-left:-13.5%;border-radius:99px;background:#0d0a09;pointer-events:none}
+.isl:after{content:none}.bar{position:absolute;z-index:1;pointer-events:none;left:50%;bottom:15px;width:34%;height:4px;margin-left:-17%;border-radius:9px;background:#fff}
 /* ноутбук: ролик целиком в первом экране, заголовок от верха ролика, кнопка у его низа (Роман, 27.12) */
-@media (min-width:901px){.hero{padding-bottom:40px}.phone{align-self:center;margin:14px 0 0;width:min(27vw,calc((100svh - 160px)*.5625),520px)}
-  .say{align-self:center;display:flex;flex-direction:column;justify-content:space-between;height:calc(min(27vw,(100svh - 160px)*.5625,520px)*1.7778);padding:0;margin-top:14px}
+@media (min-width:901px){.hero{padding-bottom:32px;--w:min(24vw,calc((100svh - 140px)*.4625 + 8.6px),430px)}.phone{align-self:center;margin:8px clamp(0px,calc((100vw - 1100px)*.2),9vw) 0 0;width:var(--w)}
+  .say{align-self:center;display:flex;flex-direction:column;justify-content:space-between;height:calc((var(--w) - 16px)*2.162 + 16px);padding:0;margin-top:8px}
   h1{font-size:min(14.2vw,calc((100svh - 160px)*.252),236px);line-height:1.1!important;margin-top:-.13em}h1 span{display:block;width:max-content;margin:0}.act{margin:0}}
+@media (min-width:1181px){.first{bottom:14px}}
 @media (max-width:900px){h1{font-size:24.5vw;line-height:1.03!important}.mob{display:inline}.desk{display:none}.pay{max-width:none}
-  .phone{margin-bottom:48px}.first{bottom:34px}
+  .phone{margin:14px 0 48px}.first{bottom:22px}.cmp b{top:-24px;font-size:13px}.cmp .a{left:-20px}.cmp .z{right:-20px}.isl{top:17px;height:19px}
   .hits{grid-template-columns:minmax(0,1fr);padding:64px var(--g) 50px;gap:34px}.hits h2{font-size:12.6vw}.hits h2 strong{font-size:59vw}
   .row{gap:10px}.hit .v{border-width:4px;border-radius:18px}.hit>b{font-size:27px;padding:6px 9px 4px;margin-top:-18px;border-radius:9px}.hit small{font-size:12px}
   .msgs{grid-template-columns:minmax(0,1fr);gap:24px}.big1{grid-column:auto;grid-row:auto}.sm{width:74%}.msg img,.ph{border-radius:16px}.msg a{margin:0 calc(8px - var(--g))}}
 </style>
+<!-- Yandex.Metrika counter: 115941504, только на живом сайте и не для моих автопроверок -->
+<script>
+if(!navigator.webdriver&&/(^|\.)steepnovel\.(ru|github\.io)$/.test(location.hostname)){
+(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}
+k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=115941504','ym');
+ym(115941504,'init',{ssr:true,webvisor:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="t.me/"]');if(a)ym(115941504,'reachGoal','telegram');},true);
+}
+</script>
 </head>
 <body>
+<noscript><div><img src="https://mc.yandex.ru/watch/115941504" style="position:absolute;left:-9999px" alt=""></div></noscript>
 <section class="hero" id="top">
   <nav class="top"><a href="#top">Роман Герасимов</a><span class="free"><i></i>Беру проекты на&nbsp;январь</span><a href="#works">Работы</a><a href="#rev">Отзывы</a><a href="ai.html#v">ИИ-видео</a><a href="#how">Как работаю</a></nav>
   <div class="say">
@@ -258,10 +277,11 @@ h1{font-size:min(8.5vw,24svh);line-height:.97!important}.act{margin-top:30px}
     <div class="act"><a class="btn tg" href="https://t.me/steepnovel" target="_blank" rel="noopener">Прислать видео</a><p class="pay"><span class="mob">Первый ролик бесплатно, пришлю в&nbsp;течение дня.</span><span class="desk">Пришлю готовый ролик в&nbsp;течение дня.</span> Цену назову вместе с&nbsp;ним</p></div>
   </div>
   <div class="phone">
-    <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Сравнить сырую запись и готовый ролик" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-      <video id="cv" src="s/do-posle-2.mp4" poster="s/do-posle-2.jpg" muted loop playsinline autoplay></video><canvas id="cc" width="540" height="960"></canvas><i></i>
+    <div class="dev"><div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Сравнить сырую запись и готовый ролик" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <video id="cv" src="s/do-posle-3.mp4" poster="s/do-posle-3.jpg" muted loop playsinline autoplay></video><canvas id="cc" width="540" height="1172"></canvas><i></i>
       <b class="a">Готовый ролик</b><b class="z">Сырая запись</b>
     </div>
+    <span class="isl"></span><span class="bar"></span></div>
     <div class="first"><b>Первый ролик</b><em>бесплатно</em></div>
   </div>
 </section>
@@ -379,7 +399,7 @@ h1{font-size:min(8.5vw,24svh);line-height:.97!important}.act{margin-top:30px}
   const draw=t=>{
     if(!touched&&!calm){const c=v.currentTime, [s,e]=[[12.5,1.1],[10.8,0.4],[8.2,0.4],[6.27,1.1],[3.27,0.7],[0.0,1.1]].find(k=>c>=k[0])||[0,1.1], q=Math.min(1,Math.max(0,(c-s-.05)/(e-.05))); set(.12+.85*q*q*(3-2*q));}        // пока не тронули, ползунок сам показывает, что он умеет
     x+=(aim-x)*.22; box.style.setProperty('--x',x*100+'%');
-    if(v.readyState>1){const m=x*540; g.drawImage(v,540,0,m,960,0,0,m,960); g.drawImage(v,m,0,540-m,960,m,0,540-m,960);}
+    if(v.readyState>1){const m=x*540; g.drawImage(v,540,0,m,1172,0,0,m,1172); g.drawImage(v,m,0,540-m,1172,m,0,540-m,1172); g.fillStyle="#fff"; g.fillRect(m-3.5,0,7,1172);}
     box.querySelector('.a').style.opacity=x>.36?1:0; box.querySelector('.z').style.opacity=x<.62?1:0;
     requestAnimationFrame(draw);
   };
