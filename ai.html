@@ -260,6 +260,36 @@ h1{font-size:min(8.5vw,24svh);line-height:.97!important}.act{margin-top:30px}
   .row{gap:10px}.hit .v{border-width:4px;border-radius:18px}.hit>b{font-size:27px;padding:6px 9px 4px;margin-top:-18px;border-radius:9px}.hit small{font-size:12px}
   .msgs{grid-template-columns:minmax(0,1fr);gap:24px}.big1{grid-column:auto;grid-row:auto}.sm{width:74%}.msg img,.ph{border-radius:16px}.msg a{margin:0 calc(8px - var(--g))}}
 
+/* правки 29.12 */
+.sw{display:none!important}
+.soc{display:flex;gap:8px}.top .soc a{display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 15px 0 12px;border-radius:99px;background:var(--ink);color:#fff;font-size:15px}
+.top .soc a:hover{text-decoration:none;background:#fff;color:var(--ink)}.soc svg{width:21px;height:21px;flex:none}
+.offer{display:flex;align-items:center;gap:18px 34px;width:max-content;max-width:100%;background:var(--sun);border-radius:28px;padding:22px 24px 22px 28px}
+.gift{font-size:clamp(38px,3.3vw,54px);line-height:.95}.offer .pay{max-width:none;font-weight:700;font-size:17px;line-height:1.35;margin-top:8px;text-wrap:balance}.offer .btn{flex:none}
+.hit small a{display:block;margin-top:5px;color:var(--sun);font-weight:800;text-underline-offset:4px}
+.me{grid-template-columns:auto 1fr 1.1fr;align-items:center}.face{width:clamp(170px,17vw,250px);height:auto;border-radius:28px;border:6px solid #fff;transform:rotate(-3deg);display:block}
+.me h2{font-size:clamp(50px,5.900vw,96px)}
+.ask{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:22px 40px;border-top:3px solid #fff;padding-top:30px}
+.ask p{font-size:clamp(21px,2.1vw,31px);line-height:1.22;font-weight:800;max-width:25em;text-wrap:balance}.ask .btn{background:var(--sun);color:var(--ink);flex:none}
+.cat{transition:background .3s}.cat>h2{font-size:clamp(60px,9.6vw,158px);padding:0 var(--g)}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;padding:26px var(--g) 0}
+.tabs button{min-height:56px;padding:0 26px;border:3px solid var(--ink);border-radius:99px;background:none;font-weight:800;font-size:19px;cursor:pointer}
+.tabs button:hover{background:#fff}.tabs button[aria-selected=true]{background:var(--ink);color:#fff}
+.about{padding:22px var(--g) 0;max-width:calc(46em + var(--g));font-size:18px}.pane .rail{margin-top:18px}
+.acc{font-weight:800;font-size:15px;color:inherit;margin-top:9px;text-underline-offset:4px}
+.how h2{font-size:clamp(56px,10.4vw,176px)}.cta h2{font-size:min(12.6vw,206px)}
+.law{flex-basis:100%;font-size:13px;opacity:.7}
+/* ноутбук: заголовок, плашка в одну строку и кнопка целиком в первом экране */
+@media (min-width:901px){h1{font-size:min(12.4vw,calc((100svh - 160px)*.226),212px)}.phone{margin-top:18px}}
+@media (max-width:1380px){.soc a span{display:none}.top .soc a{width:44px;padding:0;justify-content:center}}
+@media (max-width:1180px) and (min-width:901px){h1{font-size:min(12.4vw,calc((100svh - 160px)*.21))}.offer{gap:18px;padding:18px 18px 18px 22px}.offer .pay{font-size:15px}.free{display:none}.top>a:first-child{margin-right:auto}}
+@media (max-width:900px){
+  .top{flex-wrap:wrap;gap:2px 12px}.top>a:first-child{margin-right:auto;font-size:17px}.top .soc{order:1}.top .soc a:not(:first-child){display:inline-flex}.free{order:2;flex-basis:100%;margin:0;font-size:14px}
+  .say{padding-top:18px}.offer{flex-direction:column;align-items:stretch;width:auto;margin-top:24px;padding:20px;border-radius:24px}.gift{font-size:min(10.6vw,60px)}.offer .btn{font-size:18px}
+  .me{grid-template-columns:minmax(0,1fr)}.face{width:46vw}.me h2{font-size:15vw}.ask{flex-direction:column;align-items:stretch}
+  .tabs{gap:8px;padding-top:20px}.tabs button{min-height:46px;padding:0 12px;font-size:14.5px;border-width:2px}.about{font-size:16px;padding-top:18px}
+  .how h2{font-size:17vw}.cta h2{font-size:18.500vw}}
+
 /* ——— страница ИИ-видео ——— */
 body,.hero{background:var(--sun)}h1 .s{color:var(--red)}
 h1 span,h1 .s{display:block;width:max-content;margin:0}
@@ -305,7 +335,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     <div class="act"><a class="btn tg" href="https://t.me/steepnovel" target="_blank" rel="noopener">Заказать видео</a><p class="pay">Опишите идею в&nbsp;Telegram, отвечу в&nbsp;течение дня</p></div>
   </div>
   <div class="phone">
-    <div class="dev"><div class="cmp" id="scr"><video id="sv" src="s/ii-ekran.mp4" poster="s/ii-ekran.jpg" muted loop playsinline autoplay aria-label="Нарезка готовых роликов"></video></div><span class="isl"></span><span class="bar"></span></div>
+    <div class="dev"><div class="cmp" id="scr"><video id="sv" src="s/ii-ekran-2.mp4" poster="s/ii-ekran-2.jpg" muted loop playsinline autoplay aria-label="Нарезка готовых роликов"></video></div><span class="isl"></span><span class="bar"></span></div>
     <div class="idea" aria-hidden="true"><b id="idea">AI-мультфильм для телеканала «Карусель»</b></div>
   </div>
 </section>
@@ -316,11 +346,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 </section>
 
 <section class="me tv">
-  <div><h2 class="big">Видео для&nbsp;ТВ и&nbsp;брендов</h2><ul><li>Телеканал «Карусель»<span>мультфильм</span></li><li>AI-сериал с&nbsp;Андреем Гайдуляном<span>в&nbsp;главной роли</span></li><li>Arq8, спортпит из&nbsp;США<span>реклама</span></li><li>Стоматология<span>мультсериал</span></li></ul></div>
+  <div><h2 class="big">Видео для&nbsp;ТВ и&nbsp;бизнеса</h2><ul><li>Телеканал «Карусель»<span>мультфильм</span></li><li>AI-сериал с&nbsp;Андреем Гайдуляном<span>в&nbsp;главной роли</span></li><li>Стоматология<span>мультсериал</span></li></ul></div>
   <ul class="pics" aria-hidden="true"><!--ИБД--><li><img src="p/ibd.jpg" alt=""></li><!--/ИБД--><li><img src="p/ai-kar-v.jpg" alt=""></li><li><img src="p/ai-dental-lab.jpg" alt=""></li></ul>
 </section>
 
-<section class="cat" id="ai-client" style="--c:var(--rose)"><header><h3 class="big">Реклама и&nbsp;мультсериал</h3><div><p>Ролики для заказчиков: реклама спортивного питания и две серии для стоматологии.</p></div></header><div class="rail"><article class="card" data-id="ai-arq8"><button class="v" data-v="ai-arq8" data-loop="ai-arq8" data-p="ai-arq8" data-t="Arq8, «For all of us»" aria-label="Смотреть: Arq8, «For all of us»"><img src="p/ai-arq8.jpg" alt="" loading="lazy"><span>0:35</span></button><small>Реклама для спортпит-бренда в США</small><b>Arq8, «For all of us»</b><p>Двери лифта открываются, и каждый раз внутри другой спортсмен. В финале лифт забит банками.</p></article><article class="card" data-id="ai-dental"><button class="v" data-v="ai-dental" data-loop="ai-dental" data-p="ai-dental" data-t="Стоматология улыбок" aria-label="Смотреть: Стоматология улыбок"><img src="p/ai-dental.jpg" alt="" loading="lazy"><span>0:48</span></button><small>Клиника, серия 1</small><b>Стоматология улыбок</b><p>Больной зуб идёт к врачу, а потом на собеседование. Говорит по-русски, губы попадают в слова.</p></article><article class="card" data-id="ai-dental-lab"><button class="v" data-v="ai-dental-lab" data-loop="ai-dental-lab" data-p="ai-dental-lab" data-t="Лаборатория улыбок" aria-label="Смотреть: Лаборатория улыбок"><img src="p/ai-dental-lab.jpg" alt="" loading="lazy"><span>0:54</span></button><small>Клиника, серия 2</small><b>Лаборатория улыбок</b><p>Семейная драма двух зубов со ссорой и больничной палатой.</p></article></div></section>
+<section class="cat" id="ai-client" style="--c:var(--rose)"><header><h3 class="big">Мультсериал для клиники</h3><div><p>Две серии для стоматологии. Больные зубы ходят к врачу, ссорятся и ищут работу.</p></div></header><div class="rail"><article class="card" data-id="ai-dental"><button class="v" data-v="ai-dental" data-loop="ai-dental" data-p="ai-dental" data-t="Стоматология улыбок" aria-label="Смотреть: Стоматология улыбок"><img src="p/ai-dental.jpg" alt="" loading="lazy"><span>0:48</span></button><small>Клиника, серия 1</small><b>Стоматология улыбок</b><p>Больной зуб идёт к врачу, а потом на собеседование. Говорит по-русски, губы попадают в слова.</p></article><article class="card" data-id="ai-dental-lab"><button class="v" data-v="ai-dental-lab" data-loop="ai-dental-lab" data-p="ai-dental-lab" data-t="Лаборатория улыбок" aria-label="Смотреть: Лаборатория улыбок"><img src="p/ai-dental-lab.jpg" alt="" loading="lazy"><span>0:54</span></button><small>Клиника, серия 2</small><b>Лаборатория улыбок</b><p>Семейная драма двух зубов со ссорой и больничной палатой.</p></article></div></section>
 
 <section class="cat home" id="ai-realty" style="--c:var(--sky)">
   <header><h3 class="big">Недвижимость до стройки</h3><div><p>Показываю готовый объект, пока на участке ещё котлован.</p></div></header>
@@ -408,7 +438,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 {
   const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
   // идея печатается словами, а на экране уже готовый ролик по ней: времена пишет _генерации_монтаж/ии_первый_экран/собрать.py
-  const T=[[0.0, "AI-мультфильм для телеканала «Карусель»"], [2.3, "AI-сериал с Андреем Гайдуляном в главной роли"], [5.17, "Реклама для спортпит-бренда в США"], [7.93, "Мультсериал для стоматологии"], [9.9, "Собака Лукас, 455 тысяч просмотров"], [12.1, "Дед Мороз вместо курьера, 1,1 млн просмотров"], [14.3, "Санаторий, где живут в ваннах"]], sv=document.getElementById('sv'), box=document.getElementById('idea'); let was='';
+  const T=[[0.0, "AI-мультфильм для телеканала «Карусель»"], [2.3, "AI-сериал с Андреем Гайдуляном в главной роли"], [5.17, "Мультсериал для стоматологии"], [7.13, "Собака Лукас, 455 тысяч просмотров"], [9.33, "Дед Мороз вместо курьера, 1,1 млн просмотров"], [11.53, "Санаторий, где живут в ваннах"]], sv=document.getElementById('sv'), box=document.getElementById('idea'); let was='';
   const say=()=>{const c=sv.currentTime; let k=T.length-1; while(k&&T[k][0]>c+.02) k--; const s=T[k][1], n=calm?s.length:clamp(Math.ceil((c-T[k][0])/.028),1,s.length), key=k+':'+n;
     if(key!==was){was=key; box.textContent=s.slice(0,n); if(n<s.length){const r=document.createElement('i'); r.textContent=s.slice(n); box.append(r);}} requestAnimationFrame(say);};
   if(calm) sv.pause(); requestAnimationFrame(say);
