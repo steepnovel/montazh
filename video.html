@@ -392,7 +392,8 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     '<dialog id="dlg" aria-label="Просмотр ролика"><div class="dlg"><div><span id="dlg-t"></span><button type="button" id="dlg-x" aria-label="Закрыть">×</button></div><video id="dlg-v" controls playsinline></video></div></dialog>'+
     '<div class="tip" id="tip" role="status" hidden><span id="tip-t"></span><button type="button" id="tip-x" aria-label="Закрыть подсказку">×</button></div>');
   var css=document.createElement('style');
-  css.textContent='dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:none;margin:auto}dialog::backdrop{background:rgba(8,10,16,.9)}'+
+  css.textContent='video::-webkit-media-controls-start-playback-button{display:none!important}'+
+    'dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:none;margin:auto}dialog::backdrop{background:rgba(8,10,16,.9)}'+
     '.dlg{display:flex;flex-direction:column;gap:12px;width:min(92vw,calc(84vh*var(--vr,.5625)));font:700 16px/1.3 Manrope,Onest,sans-serif}.dlg video{width:100%;max-height:84vh;border-radius:20px;background:#000;display:block}'+
     '.dlg div{display:flex;justify-content:space-between;align-items:center;gap:16px}.dlg button{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:24px;line-height:1;cursor:pointer}'+
     '.tip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:99;width:min(460px,calc(100vw - 32px));background:#111A24;color:#fff;border-radius:20px;padding:16px 52px 16px 20px;font:500 15px/1.45 Manrope,Onest,sans-serif}'+
@@ -411,9 +412,9 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
   window.dialogOpen=function(){return d.open;};
 
   /* петля поверх обложки: loop(элемент, id, играть ли) */
-  var off=calm||(navigator.connection||{}).saveData;
+  var never=calm||(navigator.connection||{}).saveData, off=never, boxes=[];
   window.loop=function(box,id,on){
-    var v=box._l;
+    var v=box._l; if(boxes.indexOf(box)<0) boxes.push(box); box._want=on&&id;
     if(on&&!v&&!off){
       v=box._l=document.createElement('video'); v.muted=v.loop=v.playsInline=true; v.preload='auto'; v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('aria-hidden','true');
       v.className='loop'; v.addEventListener('playing',function(){v.classList.add('on');}); v.src='l/'+id+'.mp4'; box.querySelector('img').after(v);
@@ -421,6 +422,30 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
     if(!v||box._on===on) return; box._on=on;
     if(on){var p=v.play(); if(p) p.catch(function(e){if(e.name==='NotAllowedError') off=true;});} else {v.pause(); v.classList.remove('on');}
   };
+
+  /* iPhone в режиме энергосбережения запрещает автозапуск (Роман, 29.12). Тогда листаем кадры сами, а первое касание включает обычное воспроизведение */
+  var auto=[].slice.call(document.querySelectorAll('video[autoplay]'));
+  function scrub(v){
+    if(v._scrub||calm) return; v._scrub=true;
+    var shown=true, last=0, pos=v.currentTime||0;
+    new IntersectionObserver(function(e){shown=e[e.length-1].isIntersecting;}).observe(v);
+    function step(now){
+      if(!v.paused){v._scrub=false; return;}
+      var dt=Math.min(.1,(now-(last||now))/1000); last=now;
+      if(shown&&v.duration){pos=(pos+dt)%v.duration; if(!v.seeking&&v.readyState) v.currentTime=pos;}
+      requestAnimationFrame(step);
+    }
+    /* файл целиком в память, чтобы перемотка не ждала сеть */
+    fetch(v.currentSrc||v.src).then(function(r){if(!r.ok) throw new Error(r.status); return r.blob();}).then(function(b){if(v.paused){v.src=URL.createObjectURL(b); v.load();}}).catch(function(e){console.warn('видео не загрузилось в память, листаем из сети',e);}).then(function(){requestAnimationFrame(step);});
+  }
+  function start(v){var p=v.paused&&v.play(); if(p) p.catch(function(e){if(e.name==='NotAllowedError') scrub(v);});}
+  auto.forEach(start);
+  function again(){if(!document.hidden) auto.forEach(start);}
+  document.addEventListener('visibilitychange',again); addEventListener('pageshow',again);
+  ['touchend','click'].forEach(function(n){document.addEventListener(n,function(){
+    auto.forEach(start); if(never) return; off=false;
+    boxes.forEach(function(b){if(b._want&&(!b._l||b._l.paused)){b._on=undefined; loop(b,b._want,true);}});
+  },{passive:true});});
 
   var tip=document.getElementById('tip'), tt=document.getElementById('tip-t');
   function show(c,n){tt.innerHTML=(c?'Ник <b>@'+n+'</b> скопирован. ':'Ник <b>@'+n+'</b>. ')+'Если страница Telegram не открылась, вставьте ник в поиск или <a href="tg://resolve?domain='+n+'">откройте приложение</a>.'; tip.hidden=false;}
