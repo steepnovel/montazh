@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Район за шесть промптов</title>
+<meta name="description" content="Шесть промптов для Claude, по которым собрана 3D-улица из ролика.">
+<meta name="theme-color" content="#07100F">
+<meta property="og:title" content="Район за шесть промптов">
+<meta property="og:description" content="Копируй по порядку и вставляй в Claude Code.">
+<meta property="og:image" content="https://steepnovel.ru/r/og.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23F7BE1E'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%2317120F'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Manrope;font-weight:500 800;font-display:swap;src:url(f/Manrope-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Manrope;font-weight:500 800;font-display:swap;src:url(f/Manrope-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Sofia;font-weight:800 1000;font-display:swap;src:url(f/SofiaSansExtraCondensed-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:Sofia;font-weight:800 1000;font-display:swap;src:url(f/SofiaSansExtraCondensed-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--taxi:#F7BE1E;--ink:#17120F;--night:#07100F;--g:max(5vw,18px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:#fff;font:500 17px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,pre{margin:0;padding:0;list-style:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--taxi);outline-offset:3px}
+.big{font-family:Sofia,'Arial Narrow',sans-serif;font-weight:900;text-transform:uppercase;line-height:.9;letter-spacing:-.01em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:999px;background:var(--taxi);color:var(--ink);font-weight:800;text-decoration:none;text-align:center;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn.sec{background:none;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.5)}
+
+/* первый экран: улица собирается сама, цифры внизу листают шаги */
+.hero{position:relative;height:100svh;min-height:560px;max-height:960px;overflow:clip;display:flex;flex-direction:column;justify-content:space-between;padding:22px var(--g) 24px}
+.hero .pics{position:absolute;inset:0}
+.hero .pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:0;transition:opacity .45s}
+.hero .pics img.on{opacity:1}
+.hero .pics:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(7,16,15,.86),rgba(7,16,15,.72) 34%,rgba(7,16,15,0) 52%,rgba(7,16,15,0) 66%,rgba(7,16,15,.88))}
+.hero>*:not(.pics){position:relative}
+h1{font-size:min(20vw,98px)}
+.hero .lead{margin-top:12px;font-weight:600;max-width:24em;line-height:1.4}
+.name{font-weight:800;font-size:18px;min-height:1.5em}
+.dots{display:flex;gap:6px;margin:8px 0 16px}
+.dots button{flex:1;max-width:56px;height:44px;border-radius:12px;background:rgba(255,255,255,.2);font-weight:800}
+.dots button.on{background:var(--taxi);color:var(--ink)}
+.hero .btn{width:100%}
+
+/* что понадобится */
+.need{background:var(--taxi);color:var(--ink);padding:56px var(--g)}
+.need h2{font-size:clamp(50px,13vw,110px)}
+.need ol{display:grid;gap:18px;margin-top:26px;max-width:44em;counter-reset:n}
+.need li b{display:block;font-size:20px;line-height:1.3}
+.need a{font-weight:800}
+
+/* шаги: фон темнеет вместе с улицей */
+.step{background:var(--bg);color:var(--fg);padding:56px var(--g) 60px;display:grid;gap:26px;scroll-margin-top:0}
+.step>img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 34%;border-radius:26px;display:block;background:#222}
+.step h2{font-size:clamp(52px,14vw,112px);display:flex;align-items:baseline;gap:.2em}
+.step h2 span{color:inherit;opacity:.45}
+.step .o{margin-top:12px;font-weight:600;font-size:18px;line-height:1.4;max-width:30em}
+.pr{position:relative;margin-top:22px;border-radius:22px;background:rgba(255,255,255,.62);overflow:hidden}
+.dark .pr{background:rgba(255,255,255,.1)}
+pre{font:500 15.5px/1.5 Manrope,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:break-word;padding:20px 20px 4px;max-height:236px;overflow:hidden;-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent);user-select:text;-webkit-user-select:text}
+.pr.open pre{max-height:none;-webkit-mask:none;mask:none}
+.more{display:block;width:100%;min-height:48px;padding:0 20px;text-align:left;font-weight:800;text-decoration:underline;text-underline-offset:4px}
+.copy{width:100%;margin-top:14px}
+.step:not(.dark) .copy{background:var(--ink);color:#fff}
+.copy.ok{background:#2BC48A!important;color:var(--ink)!important}
+
+
+/* обо мне */
+.me{background:#1C3FD6;padding:64px var(--g) 68px}
+.me h2{font-size:clamp(58px,16.5vw,100px)}
+.two{display:grid;gap:22px;margin-top:26px}
+.two b{display:block;font-size:22px;line-height:1.25}
+.two p{margin-top:6px;max-width:30em}
+.reg{display:grid;gap:16px 34px;margin-top:38px;border-top:2px solid rgba(255,255,255,.3);padding-top:28px}
+.reg li{display:grid;grid-template-columns:7.6em 1fr;gap:14px;align-items:center;line-height:1.35;font-weight:600}
+.reg b{white-space:nowrap;font-size:44px;line-height:.85;color:var(--taxi)}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:38px;max-width:560px}
+.v{position:relative;display:block;width:100%;padding:0;border-radius:20px;overflow:hidden;aspect-ratio:9/16;background:#000}
+.v img{width:100%;height:100%;object-fit:cover;display:block}
+.v:after{content:"";position:absolute;left:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:var(--taxi) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M17 13l15 9-15 9z' fill='%2317120F'/%3E%3C/svg%3E")}
+.vids p{margin-top:10px;font-weight:700;font-size:15px;line-height:1.35}
+.all{display:inline-flex;align-items:center;min-height:48px;font-weight:800;text-underline-offset:5px}
+.vids .all{grid-column:1/-1}
+.cta .all{margin-top:8px}
+.cta{margin-top:36px}
+.cta h3{font-size:clamp(44px,11.5vw,92px)}
+.cta p{margin-top:12px;max-width:32em}
+.cta div{display:grid;gap:12px;margin-top:22px}
+footer{padding:26px var(--g) 44px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.72)}
+dialog{border:0;padding:0;background:none;margin:auto;max-width:none;max-height:none}
+dialog::backdrop{background:rgba(0,0,0,.9)}
+dialog video{display:block;width:min(94vw,calc(84svh*.5625));aspect-ratio:9/16;border-radius:18px;background:#000}
+dialog button{display:block;margin:0 0 8px auto;min-height:44px;padding:0 18px;border-radius:99px;background:#fff;color:var(--ink);font-weight:800}
+
+@media (min-width:860px){
+  .hero{max-height:none;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-content:center;gap:34px 6vw;padding:36px var(--g)}
+  .hero .pics{position:relative;inset:auto;grid-column:2;grid-row:1/3;height:calc(100svh - 72px);aspect-ratio:9/16;border-radius:30px;overflow:hidden}
+  .hero .pics img{object-position:50% 50%}.hero .pics:after{content:none}
+  h1{font-size:min(10.5vw,18.5svh)}.hero .lead{font-size:21px;margin-top:22px}
+  .hero-t{align-self:end}.hero-b{align-self:start;max-width:460px}.hero .btn{width:auto}
+  .me h2{font-size:min(8vw,112px)}
+  .need,.me{padding-top:84px;padding-bottom:88px}
+  .need ol{grid-template-columns:repeat(3,1fr);max-width:none;gap:40px}
+  .step{grid-template-columns:min(32vw,400px) minmax(0,680px);gap:6vw;justify-content:center;align-items:center;padding-top:72px;padding-bottom:72px}
+  .step>img{aspect-ratio:9/16}
+  .copy{width:auto}
+  .me-g{display:grid;grid-template-columns:1fr min(40vw,500px);gap:0 6vw;align-items:start}
+  .two{grid-template-columns:1fr 1fr;gap:34px}
+  .vids{margin-top:0}.cta div{display:flex}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hero .pics img,.btn{transition:none}}
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="pics" id="pics" aria-hidden="true"><img src="r/0.webp" width="900" height="1600" alt="" class=""><img src="r/1.webp" width="900" height="1600" alt="" class=""><img src="r/2.webp" width="900" height="1600" alt="" class=""><img src="r/3.webp" width="900" height="1600" alt="" class=""><img src="r/4.webp" width="900" height="1600" alt="" class=""><img src="r/5.webp" width="900" height="1600" alt="" class=""><img src="r/6.webp" width="900" height="1600" alt="" class="on"></div>
+  <div class="hero-t">
+    <h1 class="big">Район за&nbsp;шесть промптов</h1>
+    <p class="lead">Собрал в&nbsp;них всё, что делал для ролика. Вставляй в&nbsp;Claude по&nbsp;порядку, каждый добавляет один&nbsp;слой.</p>
+  </div>
+  <div class="hero-b">
+    <p class="name" id="name">Цвет</p>
+    <div class="dots" id="dots"><button type="button" data-i="0" aria-label="Кадр до промптов" class="">0</button><button type="button" data-i="1" aria-label="Кадр после шага 1" class="">1</button><button type="button" data-i="2" aria-label="Кадр после шага 2" class="">2</button><button type="button" data-i="3" aria-label="Кадр после шага 3" class="">3</button><button type="button" data-i="4" aria-label="Кадр после шага 4" class="">4</button><button type="button" data-i="5" aria-label="Кадр после шага 5" class="">5</button><button type="button" data-i="6" aria-label="Кадр после шага 6" class="on">6</button></div>
+    <a class="btn" href="#need">К промптам</a>
+  </div>
+</section>
+
+<section class="need" id="need">
+  <h2 class="big">Сначала подготовь</h2>
+  <ol>
+    <li><b>Claude Code</b>Промпты для него. Он сам пишет файлы, запускает сцену и&nbsp;смотрит на&nbsp;результат.</li>
+    <li><b>Модель машины</b>Её Claude не&nbsp;рисовал, она готовая. <a href="https://sketchfab.com/3d-models/vaz-2106-a73b3cdeddd846209bf7c73d5f04d20f" target="_blank" rel="noopener">Скачай «шестёрку» на&nbsp;Sketchfab</a> в&nbsp;формате GLB, это бесплатно.</li>
+    <li><b>Пустая папка</b>Положи туда модель под именем car.glb, открой папку в&nbsp;Claude Code и&nbsp;вставляй первый промпт.</li>
+  </ol>
+</section>
+
+<section class="step" id="p1" style="--bg:#8EC3D4;--fg:#17120F">
+  <img src="r/1.webp" width="900" height="1600" alt="Улица после шага 1: размножение" loading="lazy">
+  <div class="txt">
+    <h2 class="big"><span>1</span>Размножение</h2>
+    <p class="o">Claude собирает улицу из одинаковых панелей, окон и балконов. Нарочно просто, без текстур.</p>
+    <div class="pr"><pre id="t1">Собери в этой папке проект на three.js (Vite, без фреймворков). Кадр вертикальный, 9:16. Сцена: широкая прямая улица в российском спальном районе. Камера стоит посреди дороги, сзади и чуть выше машины, и смотрит вдоль улицы.
+
+Машина готовая, файл car.glb лежит в этой папке. Поставь её по центру в нижней половине кадра, кормой к нам, чтобы она занимала примерно половину ширины. Кузов жёлтый.
+
+Дома собери процедурно через InstancedMesh из повторяющихся деталей: панель 3,2×2,8 м с настоящим проёмом под окно, стекло, балкон (часть застеклена, цвета разные), подъезд с козырьком, парапет. По обе стороны дороги девятиэтажки, дальше башни повыше, в конце улица открыта и уходит в дымку. Добавь фонари через каждые 31 м, провода, припаркованные машины, магазин «Продукты 24» на углу справа и дрон доставки с жёлтой коробкой над дорогой.
+
+Случайность возьми с фиксированным зерном, чтобы улица не менялась при перезагрузке.
+
+Этот шаг должен выглядеть нарочно просто. Плоские цвета, день, синее небо, каждому дому своя краска: кирпичная, охра, бирюза, синяя. Никаких текстур, бликов и свечения.
+
+Дальше я буду добавлять по одному слою за раз. Сделай параметр ?step=1 в адресе страницы, чтобы можно было вернуться к любому шагу и сравнить.
+
+Когда закончишь, сними страницу в 1080×1920, посмотри на картинку и сам исправь то, что выглядит плохо.</pre><button class="more" type="button" aria-expanded="false" aria-controls="t1">Показать целиком</button></div>
+    <button class="btn copy" type="button" data-c="t1">Скопировать промпт 1</button>
+  </div>
+</section>
+<section class="step" id="p2" style="--bg:#B7C0C5;--fg:#17120F">
+  <img src="r/2.webp" width="900" height="1600" alt="Улица после шага 2: материалы" loading="lazy">
+  <div class="txt">
+    <h2 class="big"><span>2</span>Материалы</h2>
+    <p class="o">Бетон с потёками, трещины на асфальте, грязь на машине. Картинка сереет, так и надо.</p>
+    <div class="pr"><pre id="t2">Добавь шаг 2: материалы. Композицию и камеру не трогай, шаг 1 должен остаться доступным по ?step=1.
+
+Бетон. Наложи текстуру по мировым координатам, без развёртки. Тёмные швы между панелями, потёки сверху вниз, у каждой панели чуть свой тон. Краска домов выцвела почти до серого.
+
+Окна. Рамы, шторы, тёмное стекло. На фасадах кондиционеры, антенны, решётки на первом этаже.
+
+Асфальт. Трещины, заплатки, стёртая разметка. Пока сухой и матовый, луж нет.
+
+Машина. Пыль и грязь снизу, ржавчина по нижней кромке, мелкие царапины, российский номер. Улица отражается только в лаке, резина и пластик матовые.
+
+Погода теперь пасмурная, свет ровный и серый. Текстуры бетона и асфальта скачай с Poly Haven, они бесплатные (CC0), остальное нарисуй кодом.
+
+Сними кадр 1080×1920, сравни с шагом 1 и исправь то, что похоже на пластик или повторяется узором.</pre><button class="more" type="button" aria-expanded="false" aria-controls="t2">Показать целиком</button></div>
+    <button class="btn copy" type="button" data-c="t2">Скопировать промпт 2</button>
+  </div>
+</section>
+<section class="step dark" id="p3" style="--bg:#34434D;--fg:#fff">
+  <img src="r/3.webp" width="900" height="1600" alt="Улица после шага 3: отражения" loading="lazy">
+  <div class="txt">
+    <h2 class="big"><span>3</span>Отражения</h2>
+    <p class="o">Дорога становится мокрой, и в ней видна вся улица.</p>
+    <div class="pr"><pre id="t3">Добавь шаг 3: мокрая дорога. Прошлые шаги должны остаться доступными через ?step.
+
+Отрисуй сцену ещё раз, перевёрнутую по вертикали относительно плоскости дороги, и подмешай эту картинку в асфальт. Силу отражения считай по Френелю: под ногами асфальт почти чёрный, вдали он зеркальный.
+
+Лужи по карте шума. В лужах отражение чёткое, на остальном асфальте размытое и слабее.
+
+Отражения не должны быть ровными. Искази их мелкими волнами, вытянутыми поперёк взгляда, чтобы вывески и фонари тянулись по дороге рваными вертикальными столбами. В лужах добавь кольца от редких капель.
+
+Проверь, что машина отражается ровно под колёсами, без щели и сдвига. Сними кадр 1080×1920 и посмотри на него сам.</pre><button class="more" type="button" aria-expanded="false" aria-controls="t3">Показать целиком</button></div>
+    <button class="btn copy" type="button" data-c="t3">Скопировать промпт 3</button>
+  </div>
+</section>
+<section class="step dark" id="p4" style="--bg:#12171B;--fg:#fff">
+  <img src="r/4.webp" width="900" height="1600" alt="Улица после шага 4: свечение" loading="lazy">
+  <div class="txt">
+    <h2 class="big"><span>4</span>Свечение</h2>
+    <p class="o">Ночь. Загораются окна, фонари, вывески и стопы.</p>
+    <div class="pr"><pre id="t4">Добавь шаг 4: ночь и свечение. Прошлые шаги должны остаться доступными через ?step.
+
+Небо почти чёрное. Зажги примерно треть окон, у каждого свой свет: тёплый, холодный, где-то фиолетовая фитолампа. За стеклом видны шторы и люстры, одинаковых окон рядом нет.
+
+Включи натриевые фонари, вывеску и витрину магазина, стоп-сигналы и фары встречных машин. Немного киберпанка: тонкие неоновые линии по краю балконов и бирюзовая подсветка под днищем машины, она ложится на мокрый асфальт. Район должен остаться районом, без голограмм и небоскрёбов.
+
+Яркость считай в HDR (HalfFloat). Свечение сделай пирамидой: семь раз уменьши картинку вдвое и собери обратно. Стоп-сигналы держи красными, при пересвете они уходят в розовый.
+
+Все источники должны быть видны и в отражении на дороге. Сними кадр 1080×1920 и поправь всё, что слепит.</pre><button class="more" type="button" aria-expanded="false" aria-controls="t4">Показать целиком</button></div>
+    <button class="btn copy" type="button" data-c="t4">Скопировать промпт 4</button>
+  </div>
+</section>
+<section class="step dark" id="p5" style="--bg:#1D2629;--fg:#fff">
+  <img src="r/5.webp" width="900" height="1600" alt="Улица после шага 5: дождь и дымка" loading="lazy">
+  <div class="txt">
+    <h2 class="big"><span>5</span>Дождь и дымка</h2>
+    <p class="o">Свет фонарей становится видно прямо в воздухе.</p>
+    <div class="pr"><pre id="t5">Добавь шаг 5: дождь и свет в воздухе. Прошлые шаги должны остаться доступными через ?step.
+
+Дымка. Для каждого пикселя пройди по лучу камеры и сложи свет всех фонарей и фар с учётом расстояния и конуса лампы. Туман неровный и гуще у земли. Та же дымка должна быть видна в отражении на дороге. Считай её в половинном разрешении и размой, чтобы не было полос.
+
+Дождь. Около 26 тысяч тонких полосок через InstancedMesh. Их подсвечивают те же фонари: в луче капли яркие, в темноте почти не видны.
+
+Мелочи. Брызги на асфальте и на крыше машины, капли на кузове.
+
+Не залей кадр молоком. Дома вдалеке должны растворяться, а машина и магазин оставаться контрастными. Сними кадр 1080×1920 и сравни с шагом 4.</pre><button class="more" type="button" aria-expanded="false" aria-controls="t5">Показать целиком</button></div>
+    <button class="btn copy" type="button" data-c="t5">Скопировать промпт 5</button>
+  </div>
+</section>
+<section class="step dark" id="p6" style="--bg:#07100F;--fg:#fff">
+  <img src="r/6.webp" width="900" height="1600" alt="Улица после шага 6: цвет" loading="lazy">
+  <div class="txt">
+    <h2 class="big"><span>6</span>Цвет</h2>
+    <p class="o">Последний слой, после него сцена похожа на кадр из фильма.</p>
+    <div class="pr"><pre id="t6">Добавь шаг 6: цветокоррекцию, последним проходом поверх готового кадра. Прошлые шаги должны остаться доступными через ?step.
+
+Тонмаппинг AgX. Тени увести в холодный сине-зелёный, свет в тёплый янтарный. Контраст выше, чёрный плотный, но детали домов в тенях читаются.
+
+Оптика. Малая глубина резкости с фокусом на машине, лёгкая виньетка, красноватый ореол вокруг ярких источников, чуть-чуть цветной каймы по краям кадра. Поверх мелкое плёночное зерно.
+
+Жёлтая машина должна остаться самым цветным пятном в кадре.
+
+Сними все шесть шагов в 1080×1920 и собери их на один лист в ряд. Посмотри, виден ли каждый следующий шаг рядом с прошлым. Если какие-то два почти не отличаются, усиль второй.</pre><button class="more" type="button" aria-expanded="false" aria-controls="t6">Показать целиком</button></div>
+    <button class="btn copy" type="button" data-c="t6">Скопировать промпт 6</button>
+  </div>
+</section>
+
+<section class="me" id="me">
+  <div class="me-g">
+    <div>
+      <h2 class="big">Создаю видео с&nbsp;ИИ и&nbsp;могу научить</h2>
+      <div class="two">
+        <div><b>Смонтирую за тебя</b><p>Присылаешь съёмку с&nbsp;телефона, в&nbsp;течение дня отдаю готовый ролик. Первый бесплатно.</p></div>
+        <div><b>Научу индивидуально</b><p>Помогу настроить такую&nbsp;же систему для твоих видео. ИИ&nbsp;смонтирует твои видео или создаст ролик с&nbsp;0.</p></div>
+      </div>
+      <ul class="reg">
+        <li><b class="big">6 лет</b>в&nbsp;маркетинге, работал в&nbsp;Авиасейлс и&nbsp;Умскул</li>
+        <li><b class="big">134</b>ролика за&nbsp;декабрь</li>
+      </ul>
+    </div>
+    <div class="vids">
+      <div><button class="v" type="button" data-v="s/dosie.mp4" data-p="s/dosie.jpg" aria-label="Смотреть: ChatGPT составляет на вас досье"><img src="s/dosie.jpg" alt="" loading="lazy"></button><p>229к просмотров</p></div>
+      <div><button class="v" type="button" data-v="r/shum.mp4" data-p="r/shum.jpg" aria-label="Смотреть: Как работает шумоподавление"><img src="r/shum.jpg" alt="" loading="lazy"></button><p>Как работает шумоподавление</p></div>
+      <a class="all" href="https://steepnovel.ru/" target="_blank" rel="noopener">Больше роликов и&nbsp;отзывы</a>
+    </div>
+  </div>
+  <div class="cta">
+    <h3 class="big">Напиши, что нужно</h3>
+    <div><a class="btn" href="https://t.me/steepnovel?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%AF%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20%D0%BF%D1%80%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD.%20%D0%9D%D1%83%D0%B6%D0%B5%D0%BD%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%B2%D0%B8%D0%B4%D0%B5%D0%BE%2C%20%D0%BF%D0%BE%D0%B4%D1%81%D0%BA%D0%B0%D0%B6%D0%B8%2C%20%D0%BA%D0%B0%D0%BA%D0%B8%D0%B5%20%D1%83%20%D1%82%D0%B5%D0%B1%D1%8F%20%D1%83%D1%81%D0%BB%D0%BE%D0%B2%D0%B8%D1%8F%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%8B" target="_blank" rel="noopener">Нужен монтаж</a><a class="btn sec" href="https://t.me/steepnovel?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%AF%20%D1%81%D0%BE%20%D1%81%D1%82%D1%80%D0%B0%D0%BD%D0%B8%D1%86%D1%8B%20%D0%BF%D1%80%D0%BE%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD.%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%D1%83%D1%87%D0%B8%D1%82%D1%8C%D1%81%D1%8F%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%20%D1%87%D0%B5%D1%80%D0%B5%D0%B7%20%D0%98%D0%98" target="_blank" rel="noopener">Хочу научиться</a></div>
+  </div>
+</section>
+<footer>3D-модели, CC&nbsp;BY&nbsp;4.0, Sketchfab: VAZ-2106 by domhathair, VAZ-2107 by Arkady Gribachev, VAZ-2103 и&nbsp;GAZ-24 by assg709. Краска, грязь и&nbsp;свет на&nbsp;машинах мои.</footer>
+
+<dialog id="dlg" aria-label="Просмотр ролика"><button type="button" id="x">Закрыть</button><video id="vid" controls playsinline></video></dialog>
+<script>
+(function(){
+  'use strict';
+  var names=['До промптов', 'Размножение', 'Материалы', 'Отражения', 'Свечение', 'Дождь и дымка', 'Цвет'], pics=document.querySelectorAll('#pics img'), dots=document.querySelectorAll('#dots button'), name=document.getElementById('name'), t=0, cur=6;
+  function show(i){cur=i;
+    pics.forEach(function(p,k){p.classList.toggle('on',k===i);}); dots.forEach(function(b,k){b.classList.toggle('on',k===i);});
+    name.textContent=i?i+'. '+names[i]:names[0];}
+  function next(){show((cur+1)%7); t=setTimeout(next,cur===6?3200:1100);}
+  dots.forEach(function(b){b.addEventListener('click',function(){clearTimeout(t); show(+b.dataset.i);});});
+  show(6);
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches) addEventListener('load',function(){t=setTimeout(next,1800);});
+
+  document.querySelectorAll('.more').forEach(function(b){b.addEventListener('click',function(){
+    var o=b.parentNode.classList.toggle('open'); b.setAttribute('aria-expanded',o); b.textContent=o?'Свернуть':'Показать целиком';});});
+
+  // Встроенный браузер Инстаграма не всегда даёт буфер обмена: тогда старый способ, а если и он не сработал, раскрываем и выделяем текст
+  function old(s){var a=document.createElement('textarea'); a.value=s; a.readOnly=true; a.style.cssText='position:fixed;left:0;top:0;opacity:0;font-size:16px';
+    document.body.appendChild(a); a.select(); a.setSelectionRange(0,s.length); var ok=false; try{ok=document.execCommand('copy');}catch(e){console.warn('copy',e);} a.remove(); return ok;}
+  document.querySelectorAll('.copy').forEach(function(b){
+    var label=b.textContent, r=0;
+    b.addEventListener('click',function(){
+      var pre=document.getElementById(b.dataset.c), s=pre.textContent;
+      function done(ok){
+        if(!ok){pre.parentNode.classList.add('open'); var g=document.createRange(); g.selectNodeContents(pre); var q=getSelection(); q.removeAllRanges(); q.addRange(g);}
+        b.textContent=ok?'Скопировано':'Текст выделен, скопируй его'; b.classList.toggle('ok',ok); clearTimeout(r); r=setTimeout(function(){b.textContent=label; b.classList.remove('ok');},2600);}
+      if(navigator.clipboard&&isSecureContext) navigator.clipboard.writeText(s).then(function(){done(true);},function(){done(old(s));}); else done(old(s));
+    });});
+
+  var d=document.getElementById('dlg'), v=document.getElementById('vid');
+  document.querySelectorAll('.v').forEach(function(b){b.addEventListener('click',function(){v.poster=b.dataset.p; v.src=b.dataset.v; d.showModal(); var p=v.play(); if(p) p.catch(function(e){console.warn('автозапуск',e.name);});});});
+  d.addEventListener('close',function(){v.pause(); v.removeAttribute('src'); v.load();});
+  d.addEventListener('click',function(e){if(e.target===d) d.close();});
+  document.getElementById('x').addEventListener('click',function(){d.close();});
+})();
+</script>
+</body>
+</html>
