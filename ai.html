@@ -289,6 +289,19 @@ h1{font-size:min(8.5vw,24svh);line-height:.97!important}.act{margin-top:30px}
   .me{grid-template-columns:minmax(0,1fr)}.face{width:46vw}.me h2{font-size:15vw}.ask{flex-direction:column;align-items:stretch}
   .tabs{gap:8px;padding-top:20px}.tabs button{min-height:46px;padding:0 12px;font-size:14.5px;border-width:2px}.about{font-size:16px;padding-top:18px}
   .how h2{font-size:17vw}.cta h2{font-size:18.500vw}}
+/* «Готовый ролик» и «Сырая запись» у нижнего края телефона (Роман, 29.12) */
+.cmp b{top:auto;bottom:-24px}.phone:has(.cmp .a){margin-top:8px}
+@media (min-width:901px){.say{container-type:inline-size}
+  h1.fit{--k:min(var(--w2),calc((100svh - 330px)*2.4));white-space:nowrap;font-size:calc(var(--k)*.149);line-height:1!important;margin:auto 0;padding-bottom:min(4.6svh,40px)}   /* посередине между меню и жёлтым блоком (Роман, 29.12) */
+  h1.fit span{display:inline-block;margin-right:.2em}h1.fit span:nth-child(2){margin-right:0}
+  h1.fit .s{display:block;font-size:2.17em;line-height:.93;margin:.03em 0 0 -.02em}
+  .cmp .a{left:-6px}
+  /* заголовок и жёлтый блок одной ширины, примерно 72% колонки; телефон по центру оставшегося места (Роман, 29.12) */
+  h1.fit,.say .offer{--w2:max(72cqw,min(100cqw,590px))}
+  .say .offer{width:var(--w2);justify-content:space-between;gap:16px;padding:20px 20px 20px 24px}.offer .gift{white-space:nowrap;font-size:min(54px,calc((var(--w2) - 262px)/9.7))}.offer .btn{padding:0 20px;font-size:16px}.offer .pay{font-size:clamp(15px,1.15vw,19px)}
+  .phone:has(.cmp .a){margin-right:clamp(0px,calc((100vw - 1000px)*.24),12vw)}}
+@media (min-width:901px) and (max-width:1380px){.cmp b{font-size:13px;padding:8px 12px}}
+@media (max-width:900px){.cmp b{bottom:-20px}}
 
 /* ——— страница ИИ-видео ——— */
 body,.hero{background:var(--sun)}h1 .s{color:var(--red)}
